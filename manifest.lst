@@ -19,6 +19,7 @@ README.md
 GOALS.md
 TODO.md
 HISTORY.md
+GLOSSARY.md
 
 ### --- Configuration ---
 .gitignore
@@ -30,15 +31,24 @@ requirements.txt
 #tools/concat_files.py
 
 ### --- src ---
-src/boardgame-harmonies/harmonies.py
+#src/boardgame_harmonies/__init__.py
+src/boardgame_harmonies/__main__.py
+src/boardgame_harmonies/check.py
+src/boardgame_harmonies/draw.py
 
 ### --- tests ---
-#TBA
+tests/test_check.py
 
-### --- Game docs ---
+### --- Game docs, not in GitHub ---
 #docs/harmonies-3558380116653-regel.pdf
 #docs/Harmonies-Landschaftswertung-A4.pdf
 
-### --- Images ---
+### --- Data ---
+data/cards.toml
+
+### --- Games ---
+games/start.toml
+
+### --- Images (`make card`, ``make render` ---
+#games/start.svg
 #images/cards.svg
-#images/start.svg
