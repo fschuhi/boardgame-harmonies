@@ -8,7 +8,7 @@ from html import escape
 from math import sqrt
 from typing import Any
 
-from harmonies.check import CELLS
+from boardgame_harmonies.check import CELLS
 
 # A token (Spielstein) of a habitat can be a list of colors: "one of these".
 Token = str | list[str]

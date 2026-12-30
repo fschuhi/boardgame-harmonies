@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from harmonies.check import CELLS, check_cards, check_state, expand
+from boardgame_harmonies.check import CELLS, check_cards, check_state, expand
 
 ROOT = Path(__file__).parent.parent
 

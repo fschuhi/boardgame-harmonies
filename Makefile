@@ -10,6 +10,7 @@ TREE_IGNORE = node_modules|dist|build|.git|.idea|.vscode|.venv|__pycache__|.pyte
 
 # --- Phony targets ---
 .PHONY: setup test
+.PHONY: cards render
 .PHONY: patch commit-hash
 .PHONY: showtree gentree filesdump filesdump-detailed
 .PHONY: help
@@ -23,6 +24,16 @@ setup: ## Create .venv and install the package (editable) and the dev tools
 
 test: ## Run the tests
 	$(VENV_PYTHON) -m pytest
+
+# --- Drawings ---
+# The game state that `make render` draws; the SVG is written next to it
+STATE ?= games/start.toml
+
+cards: ## Draw all animal cards to images/cards.svg
+	$(VENV_PYTHON) -m boardgame_harmonies cards
+
+render: ## Draw a game state: make render STATE=games/start.toml
+	$(VENV_PYTHON) -m boardgame_harmonies render $(STATE)
 
 # --- Collaboration ---
 patch: ## Apply all *.patch files in the repo root, then move them to tmp/applied-patches/
@@ -65,5 +76,7 @@ help: ## Show this help message
 	@echo "Common workflows:"
 	@echo "  make setup             - Once, and after changes to requirements.txt or pyproject.toml"
 	@echo "  make test              - Before every commit"
+	@echo "  make render            - Draw games/start.toml, or another state with STATE=..."
+	@echo "  make cards             - Draw all animal cards"
 	@echo "  make commit-hash       - Start of a session: commit hash to the clipboard"
 	@echo "  make patch             - Apply the patches from a session"

@@ -1,9 +1,9 @@
-"""Command line of harmonies. Run it in the project folder:
+"""Command line of boardgame_harmonies. Run it in the project folder:
 
-    python -m harmonies render games/start.toml     writes games/start.svg
-    python -m harmonies cards                       writes images/cards.svg
+    python -m boardgame_harmonies render games/start.toml     writes games/start.svg
+    python -m boardgame_harmonies cards                       writes images/cards.svg
 
-The card catalog is looked up in data/cards.toml, relative to the folder harmonies is
+The card catalog is looked up in data/cards.toml, relative to the folder the command is
 started from. The data is checked first; if there are errors, nothing is written.
 """
 
@@ -13,8 +13,8 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-from harmonies.check import check_cards, check_state
-from harmonies.draw import render_cards, render_state
+from boardgame_harmonies.check import check_cards, check_state
+from boardgame_harmonies.draw import render_cards, render_state
 
 CARDS_FILE = Path("data/cards.toml")
 
@@ -30,7 +30,7 @@ def read_toml(path: Path) -> dict[str, Any]:
 
 
 def parse_arguments() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(prog="harmonies", description="Zeichnet Harmonies als SVG.")
+    parser = argparse.ArgumentParser(prog="boardgame_harmonies", description="Zeichnet Harmonies als SVG.")
     commands = parser.add_subparsers(dest="command", required=True)
     render = commands.add_parser("render", help="einen Spielstand zeichnen")
     render.add_argument("state", type=Path, help="Spielstand, z.B. games/start.toml")
