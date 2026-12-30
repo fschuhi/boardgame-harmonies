@@ -1,35 +1,104 @@
 # boardgame-harmonies
 
-(some link to a nice pic of the box goes here)
+A companion for the board game [Harmonies](https://www.libellud.com/) by Johan Benvenuto (Libellud), for two players who are new to board games and want to play it well.
 
-(short project description)
+<img src="games/start.svg" alt="A game state: central board, card display and personal boards" width="500">
 
-## 1 What boardgame-harmonies is
+## 1 What it is
 
-(TBA)
+The game on the table is written down as a text file, the game state (Spielstand). boardgame-harmonies checks it against the rules and draws it as SVG. This gives the players and an LLM the same picture of the game, so that they can talk about it: which token set (Dreierset) to take, where to place it, which animal card (Tierkarte) is still realistic.
 
-## 2 (some other main info)
+Taking turns, counting points and replaying whole games come next, see `GOALS.md`.
 
-(TBA)
+This project is not affiliated with Libellud. All drawings are our own; photos of the cards and the rulebook are not in the repo.
+
+## 2 Where it is now
+
+- The catalog of all 32 animal cards is complete and compared with the real cards.
+- A game state for 2 players on side A of the personal boards can be checked and drawn.
+- Moves and points are not implemented yet: a game state is still written by hand, or by an LLM from a photo.
 
 ## 3 Architecture
 
-(mermaid chart)
+```mermaid
+flowchart LR
+    PHOTO["photo of the table"] -->|"LLM or by hand"| STATE
+    STATE[("games/*.toml<br/>game state")] --> CHECK
+    CARDS[("data/cards.toml<br/>card catalog")] --> CHECK
+    CLI["command line<br/>make render, make cards"] --> CHECK
+    CHECK["check.py<br/>checks the rules"] -->|"no errors"| DRAW["draw.py<br/>draws the SVG"]
+    CHECK -->|"errors"| MESSAGES["messages,<br/>nothing is written"]
+    DRAW --> SVG[("*.svg")]
+```
 
-(names)
+| Name | Meaning |
+|---|---|
+| card catalog | Everything that is printed on the 32 animal cards. It never changes. |
+| game state (Spielstand) | The table at one moment: central board (gemeinsamer Spielplan), card display (Auslage), and board, animal cubes (Tierwürfel) and cards of each player |
+| cell (Feld) | One hexagon of a personal board (persönlicher Spielplan), e.g. `C5` |
+| stack (Stapel) | The tokens (Spielsteine) on a cell, from bottom to top |
 
-(modules)
+All terms of the game, in German and English, are in `GLOSSARY.md`.
+
+| Module in `src/boardgame_harmonies/` | What it does |
+|---|---|
+| `__main__.py` | Reads the command line and the TOML files, runs the checks, writes the SVG |
+| `check.py` | Knows the rules: cells, legal stacks, number of tokens. Returns a list of error messages |
+| `draw.py` | Turns a game state or the card catalog into SVG. It relies on checked data |
+
+| Folder | What is in it |
+|---|---|
+| `data/` | The card catalog |
+| `games/` | Game states, each with its drawing next to it |
+| `images/` | The drawing of the card catalog |
+| `docs/` | The rulebook as PDF. Not in the repo |
 
 ## 4 How to use it
 
-(TBA)
+In the project folder:
+
+```bash
+make render                          # draws games/start.toml to games/start.svg
+make render STATE=games/other.toml   # draws another game state, the SVG is written next to it
+make cards                           # draws all animal cards to images/cards.svg
+```
+
+If a game state breaks the rules, all errors are listed and nothing is written:
+
+```
+Fehler gefunden:
+  - left: Feld C2 gibt es nicht
+  - left: Stapel ['yellow', 'red'] auf B6 ist nicht erlaubt
+```
 
 ## 5 Contracts
 
 These are the boundaries the code relies on.
 
-(applicable?)
+- **Coordinates:** a cell is a column `A` to `E` and a height. The same number means the same height in every column. Columns A, C and E have the odd heights 1 to 9, B and D the even heights 2 to 8. Neighbors are in the same column +/-2 and in the next column +/-1, so `C5` touches `C3`, `C7`, `B4`, `B6`, `D4` and `D6`.
+- **Stacks** are lists of colors from bottom to top: `["brown", "green"]` is a tree (Baum). Only in a habitat (Lebensraum), an inner list means "one of these".
+- **Habitats** use the same coordinates, but only their shape counts: they may be moved and rotated.
+- **`data/cards.toml`:** one table per card, `[cards.<key>]`, with `name_de`, `points` and `habitat`. The animal names are our own, because the cards have none.
+- **Game state:** `side`, `active_player`, `[central_board]`, `[card_display]`, and one table per player, `[players.left]` and `[players.right]`, with `cells`, `cubes`, `active_cards` and `completed_cards`. See `games/start.toml`.
+- **Checks come first:** nothing is drawn from data with errors.
+- **Paths:** `data/cards.toml` is looked up in the folder the program is started from, i.e. the project folder.
+- **Languages:** code, comments and docs are in English, with the German term in brackets when it first appears. Everything seen while playing is in German: drawings, error messages, the help of the command line.
 
 ## 6 Running
 
-(TBA)
+The project needs Python 3.11 or newer and GNU Make, and is developed on macOS. It uses no packages besides the dev tools `black` and `pytest`.
+
+```bash
+git clone https://github.com/fschuhi/boardgame-harmonies.git
+cd boardgame-harmonies
+make setup
+make test
+```
+
+`make help` lists all targets.
+
+### Known limitations
+
+- Only side A of the personal boards, and only the layout for 2 players.
+- The Nature's Spirit cards, a variant in the rulebook, are not supported.
+- The checks find what the rules forbid, but not what was misread: a blue token written down as grey is only noticed by comparing the drawing with the table.
