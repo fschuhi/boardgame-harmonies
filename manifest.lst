@@ -1,0 +1,44 @@
+# (This file is the basis of the `filesdump.txt` in which it is included, i.e. the document you are reading right now.
+# The files in this manifest are the relevant files for understanding how the project hangs together.
+# Files which are commented out exist but are not included in the `filesdump.txt`.)
+
+### --- Context & Meta ---
+# ⚠️ NON-NEGOTIABLE collaboration rules - READ FIRST
+CRITICAL_RULES.md
+
+# reading guide for bootstrapping a new session; either attached to the first message or passed as message body
+#FIRST_PROMPT.md
+
+# further instructions and project overview
+LLM_INSTRUCTIONS.md
+manifest.lst
+tmp/project_tree.txt
+
+# standard project scaffolding
+README.md
+GOALS.md
+TODO.md
+HISTORY.md
+
+### --- Configuration ---
+.gitignore
+.gitattributes
+Makefile
+requirements.txt
+
+### --- DevOps tools ---
+#tools/concat_files.py
+
+### --- src ---
+src/boardgame-harmonies/harmonies.py
+
+### --- tests ---
+#TBA
+
+### --- Game docs ---
+#docs/harmonies-3558380116653-regel.pdf
+#docs/Harmonies-Landschaftswertung-A4.pdf
+
+### --- Images ---
+#images/cards.svg
+#images/start.svg

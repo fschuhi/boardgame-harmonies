@@ -1,0 +1,305 @@
+# Katalog der Tierkarten: alles, was auf einer Karte aufgedruckt ist
+# und sich im Spiel nie ändert.
+#
+# Die Tiernamen sind unsere eigenen; auf den Karten steht keiner.
+#
+# points:  Punkte nach 1, 2, 3 ... gelegten Tierwürfeln
+#          (auf der Karte von unten nach oben gelesen)
+# habitat: Lebensraum. Je Feld:
+#   at    = Lage in den Koordinaten des Spielplans. Gemeint ist nur die
+#           Form: das Muster darf verschoben und gedreht werden.
+#   stack = Spielsteine von unten nach oben. Eine innere Liste heißt
+#           "eine davon": unter einem Gebäude darf Grau, Braun oder Rot liegen.
+#   cube  = true: hierhin kommt der Tierwürfel
+
+# ---------- Foto 1 ----------
+
+[cards.crow]
+name_de = "Krähe"
+points = [4, 9]
+habitat = [
+  { at = "A3", stack = [["grey", "brown", "red"], "red"] },
+  { at = "B2", stack = ["yellow"], cube = true },
+  { at = "C3", stack = [["grey", "brown", "red"], "red"] },
+]
+
+[cards.meerkat]
+name_de = "Erdmännchen"
+points = [2, 5, 9, 14]
+habitat = [
+  { at = "A1", stack = ["yellow"] },
+  { at = "B2", stack = ["grey"], cube = true },
+]
+
+[cards.eagle]
+name_de = "Adler"
+points = [5, 11]
+habitat = [
+  { at = "A1", stack = ["yellow"] },
+  { at = "B2", stack = ["grey", "grey", "grey"], cube = true },
+]
+
+[cards.llama]
+name_de = "Lama"
+points = [5, 12]
+habitat = [
+  { at = "A1", stack = ["grey", "grey"] },
+  { at = "B2", stack = ["yellow"] },
+  { at = "C3", stack = ["yellow"], cube = true },
+]
+
+[cards.panther]
+name_de = "Panther"
+points = [5, 11]
+habitat = [
+  { at = "A1", stack = ["brown", "green"] },
+  { at = "B2", stack = ["brown", "green"] },
+  { at = "C3", stack = ["yellow"], cube = true },
+]
+
+[cards.ladybug]
+name_de = "Marienkäfer"
+points = [2, 5, 8, 12, 17]
+habitat = [
+  { at = "A1", stack = ["green"] },
+  { at = "B2", stack = ["yellow"], cube = true },
+]
+
+# ---------- Foto 2 ----------
+
+[cards.arctic_fox]
+name_de = "Polarfuchs"
+points = [5, 10, 17]
+habitat = [
+  { at = "A3", stack = ["brown", "green"] },
+  { at = "B2", stack = ["yellow"], cube = true },
+  { at = "C3", stack = ["brown", "green"] },
+]
+
+[cards.raccoon]
+name_de = "Waschbär"
+points = [6, 12]
+habitat = [
+  { at = "A3", stack = ["blue"] },
+  { at = "B2", stack = ["yellow"], cube = true },
+  { at = "B4", stack = ["blue"] },
+  { at = "C3", stack = ["blue"] },
+]
+
+[cards.wolf]
+name_de = "Wolf"
+points = [4, 10, 16]
+habitat = [
+  { at = "A1", stack = ["yellow"] },
+  { at = "A3", stack = ["yellow"] },
+  { at = "B2", stack = ["brown", "brown", "green"], cube = true },
+]
+
+[cards.boar]
+name_de = "Wildschwein"
+points = [4, 8, 13]
+habitat = [
+  { at = "A1", stack = [["grey", "brown", "red"], "red"] },
+  { at = "B2", stack = ["brown", "green"], cube = true },
+]
+
+[cards.koala]
+name_de = "Koala"
+points = [3, 6, 10, 15]
+habitat = [
+  { at = "A1", stack = ["green"] },
+  { at = "B2", stack = ["brown", "green"], cube = true },
+]
+
+[cards.kingfisher]
+name_de = "Eisvogel"
+points = [5, 11, 18]
+habitat = [
+  { at = "A3", stack = ["blue"] },
+  { at = "B2", stack = ["brown", "brown", "green"], cube = true },
+  { at = "C3", stack = ["blue"] },
+]
+
+# ---------- Foto 3 ----------
+
+[cards.macaque]
+name_de = "Makak"
+points = [5, 11]
+habitat = [
+  { at = "A1", stack = ["blue"] },
+  { at = "A3", stack = ["blue"] },
+  { at = "B2", stack = ["grey", "grey"], cube = true },
+]
+
+[cards.penguin]
+name_de = "Pinguin"
+points = [4, 10, 16]
+habitat = [
+  { at = "A3", stack = ["blue"] },
+  { at = "B2", stack = ["grey"], cube = true },
+  { at = "C3", stack = ["blue"] },
+]
+
+[cards.fennec]
+name_de = "Wüstenfuchs"
+points = [4, 9, 16]
+habitat = [
+  { at = "A1", stack = ["yellow"] },
+  { at = "B2", stack = ["grey"] },
+  { at = "C3", stack = ["grey"], cube = true },
+]
+
+[cards.bat]
+name_de = "Fledermaus"
+points = [3, 6, 10, 15]
+habitat = [
+  { at = "A1", stack = ["brown", "brown", "green"] },
+  { at = "B2", stack = ["grey"], cube = true },
+]
+
+[cards.hedgehog]
+name_de = "Igel"
+points = [5, 12]
+habitat = [
+  { at = "A1", stack = ["brown", "green"] },
+  { at = "A3", stack = ["brown", "green"] },
+  { at = "B2", stack = [["grey", "brown", "red"], "red"], cube = true },
+]
+
+[cards.squirrel]
+name_de = "Eichhörnchen"
+points = [4, 9, 15]
+habitat = [
+  { at = "A1", stack = ["brown", "brown", "green"] },
+  { at = "B2", stack = [["grey", "brown", "red"], "red"], cube = true },
+]
+
+# ---------- Foto 4 ----------
+
+[cards.parrot]
+name_de = "Ara"
+points = [4, 9, 14]
+habitat = [
+  { at = "A1", stack = ["blue"] },
+  { at = "A3", stack = ["blue"] },
+  { at = "B2", stack = ["brown", "green"], cube = true },
+]
+
+[cards.rabbit]
+name_de = "Kaninchen"
+points = [5, 10, 17]
+habitat = [
+  { at = "A1", stack = [["grey", "brown", "red"], "red"] },
+  { at = "B2", stack = ["green"] },
+  { at = "C3", stack = ["green"], cube = true },
+]
+
+[cards.bumblebee]
+name_de = "Hummel"
+points = [8, 18]
+habitat = [
+  { at = "A3", stack = ["yellow"] },
+  { at = "B2", stack = ["brown", "green"], cube = true },
+  { at = "B4", stack = ["yellow"] },
+  { at = "C3", stack = ["yellow"] },
+]
+
+[cards.bear]
+name_de = "Bär"
+points = [5, 11]
+habitat = [
+  { at = "A1", stack = ["grey", "grey"] },
+  { at = "A3", stack = ["grey", "grey"] },
+  { at = "B2", stack = ["green"], cube = true },
+]
+
+[cards.mouse]
+name_de = "Maus"
+points = [5, 10, 17]
+habitat = [
+  { at = "A3", stack = ["yellow"] },
+  { at = "B2", stack = [["grey", "brown", "red"], "red"], cube = true },
+  { at = "C3", stack = ["yellow"] },
+]
+
+[cards.peacock]
+name_de = "Pfau"
+points = [5, 10, 17]
+habitat = [
+  { at = "A3", stack = ["blue"] },
+  { at = "B2", stack = [["grey", "brown", "red"], "red"], cube = true },
+  { at = "C3", stack = ["blue"] },
+]
+
+# ---------- Foto 5 ----------
+
+[cards.otter]
+name_de = "Otter"
+points = [5, 10, 16]
+habitat = [
+  { at = "A1", stack = ["green"] },
+  { at = "B2", stack = ["green"] },
+  { at = "C3", stack = ["blue"], cube = true },
+]
+
+[cards.fish]
+name_de = "Fisch"
+points = [3, 6, 10, 16]
+habitat = [
+  { at = "A1", stack = ["grey", "grey", "grey"] },
+  { at = "B2", stack = ["blue"], cube = true },
+]
+
+[cards.ray]
+name_de = "Rochen"
+points = [4, 10, 16]
+habitat = [
+  { at = "A1", stack = ["grey"] },
+  { at = "A3", stack = ["grey"] },
+  { at = "B2", stack = ["blue"], cube = true },
+]
+
+[cards.frog]
+name_de = "Frosch"
+points = [2, 4, 6, 10, 15]
+habitat = [
+  { at = "A1", stack = ["green"] },
+  { at = "B2", stack = ["blue"], cube = true },
+]
+
+[cards.flamingo]
+name_de = "Flamingo"
+points = [4, 10, 16]
+habitat = [
+  { at = "A1", stack = ["yellow"] },
+  { at = "A3", stack = ["yellow"] },
+  { at = "B2", stack = ["blue"], cube = true },
+]
+
+[cards.duck]
+name_de = "Ente"
+points = [2, 4, 8, 13]
+habitat = [
+  { at = "A1", stack = [["grey", "brown", "red"], "red"] },
+  { at = "B2", stack = ["blue"], cube = true },
+]
+
+# ---------- Foto 6 ----------
+
+[cards.crocodile]
+name_de = "Krokodil"
+points = [4, 9, 15]
+habitat = [
+  { at = "A1", stack = ["brown", "brown", "green"] },
+  { at = "B2", stack = ["blue"] },
+  { at = "C3", stack = ["blue"], cube = true },
+]
+
+[cards.gecko]
+name_de = "Gecko"
+points = [5, 10, 16]
+habitat = [
+  { at = "A1", stack = ["yellow"] },
+  { at = "B2", stack = ["yellow"] },
+  { at = "C3", stack = [["grey", "brown", "red"], "red"], cube = true },
+]

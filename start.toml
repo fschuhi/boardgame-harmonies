@@ -1,0 +1,51 @@
+# Spielstand: der Startaufbau aus dem Screenshot, 2 Spieler, Seite A.
+
+side = "A"
+active_player = "left"   # angenommen: die Spitze zeigt nach links unten
+
+# Dreiersets im Uhrzeigersinn, beginnend links neben der Spitze
+[central_board]
+1 = ["green", "grey", "yellow"]
+2 = ["brown", "red", "blue"]
+3 = ["green", "green", "blue"]
+4 = ["yellow", "red", "blue"]
+5 = ["red", "red", "brown"]
+
+# Offene Tierkarten von links nach rechts; Details stehen in cards.toml
+[card_display]
+cards = ["boar", "duck", "llama", "eagle", "rabbit"]
+
+# Felder: Spalten A bis E von links nach rechts, die Zahl ist die Höhe.
+# Gleiche Zahl heißt gleiche Höhe. Leere Felder werden weggelassen.
+#
+#   A1      C1      E1
+#       B2      D2
+#   A3      C3      E3
+#       B4      D4
+#   A5      C5      E5
+#       B6      D6
+#   A7      C7      E7
+#       B8      D8
+#   A9      C9      E9
+#
+# Nachbarn: gleiche Spalte +/-2, Nebenspalte +/-1.
+# C5 grenzt also an C3, C7, B4, B6, D4 und D6.
+[players.left]
+cells = {}             # Steine von unten nach oben
+cubes = []             # Felder mit Tierwürfel
+active_cards = []      # höchstens 4
+completed_cards = []
+
+[players.right]
+cells = {}
+cubes = []
+active_cards = []
+completed_cards = []
+
+# So sähe ein Spieler mitten in der Partie aus:
+#
+# [players.left]
+# cells = { A1 = ["brown", "green"], B2 = ["grey", "red"], C3 = ["blue"] }
+# cubes = ["A1"]
+# active_cards = [{ card = "boar", cubes_left = 2 }]
+# completed_cards = []
