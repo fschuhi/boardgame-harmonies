@@ -1,0 +1,53 @@
+# Game state (Spielstand): an example of the setup for 2 players, side A.
+
+side = "A"
+active_player = "left"   # assumed: the tip of the central board points to the lower left
+
+# Central board (gemeinsamer Spielplan): the token sets (Dreiersets), clockwise,
+# starting to the left of the tip
+[central_board]
+1 = ["green", "grey", "yellow"]
+2 = ["brown", "red", "blue"]
+3 = ["green", "green", "blue"]
+4 = ["yellow", "red", "blue"]
+5 = ["red", "red", "brown"]
+
+# Card display (Auslage): the open animal cards from left to right.
+# Their details are in data/cards.toml.
+[card_display]
+cards = ["boar", "duck", "llama", "eagle", "rabbit"]
+
+# Cells (Felder): columns A to E from left to right, the number is the height.
+# The same number means the same height. Empty cells are left out.
+#
+#   A1      C1      E1
+#       B2      D2
+#   A3      C3      E3
+#       B4      D4
+#   A5      C5      E5
+#       B6      D6
+#   A7      C7      E7
+#       B8      D8
+#   A9      C9      E9
+#
+# Neighbors: same column +/-2, next column +/-1.
+# So C5 touches C3, C7, B4, B6, D4 and D6.
+[players.left]
+cells = {}             # tokens from bottom to top
+cubes = []             # cells with an animal cube
+active_cards = []      # 4 at most
+completed_cards = []
+
+[players.right]
+cells = {}
+cubes = []
+active_cards = []
+completed_cards = []
+
+# A player in the middle of a game would look like this:
+#
+# [players.left]
+# cells = { A1 = ["brown", "green"], B2 = ["grey", "red"], C3 = ["blue"] }
+# cubes = ["A1"]
+# active_cards = [{ card = "boar", cubes_left = 2 }]
+# completed_cards = []

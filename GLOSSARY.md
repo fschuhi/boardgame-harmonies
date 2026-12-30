@@ -12,10 +12,11 @@ Spalte „Quelle":
 |---|---|---|---|
 | gemeinsamer Spielplan | central board | `central_board` | belegt |
 | persönlicher Spielplan (Seite A / Seite B) | personal board (side A / side B) | `board`, `side` | belegt |
-| Feld (Sechseck auf dem persönlichen Spielplan) | space | `cells` | belegt |
+| Feld (Sechseck auf dem persönlichen Spielplan) | cell (rulebook: space) | `cells` | belegt |
 | Spielstein | token | Farbname, z.B. `"red"` | belegt |
-| Dreierset (3 Spielsteine auf dem gemeinsamen Spielplan) | set of three tokens | Eintrag in `central_board` | Vorschlag |
+| Dreierset (3 Spielsteine auf dem gemeinsamen Spielplan) | token set | Eintrag in `central_board` | Vorschlag |
 | Beutel | pouch | nicht gespeichert | belegt |
+| Stapel (Spielsteine auf einem Feld, von unten nach oben) | stack | `stack` | Vorschlag |
 | Tierkarte | Animal card | `cards` | belegt |
 | Auslage (5 offene Tierkarten) | card display | `card_display` | belegt |
 | Nachziehstapel (verdeckte Tierkarten) | draw pile | nicht gespeichert | Vorschlag |
@@ -42,4 +43,4 @@ Spalte „Quelle":
 | Gelb | `yellow` | Feld (Landschaft) | field | nur einzeln |
 | Rot | `red` | Gebäude | building | auf 1 grauen, braunen oder roten |
 
-Achtung: „Feld" ist im Deutschen doppelt belegt, als Sechseck (*space*) und als gelbe Landschaft (*field*).
+Achtung: „Feld" ist im Deutschen doppelt belegt, als Sechseck (*cell*) und als gelbe Landschaft (*field*).

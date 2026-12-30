@@ -1,15 +1,28 @@
 # boardgame-harmonies - Makefile
 
-# --- Python (only for the filesdump tool; the system Python, no venv) ---
+# --- Python (the system Python creates the venv and runs the filesdump tool) ---
 PYTHON ?= python3
+VENV_DIR = .venv
+VENV_PYTHON = $(VENV_DIR)/bin/python
 
 # --- Tree (folders not shown in the project tree) ---
-TREE_IGNORE = node_modules|dist|build|.git|.idea|.vscode|.venv|__pycache__|.pytest_cache|tmp
+TREE_IGNORE = node_modules|dist|build|.git|.idea|.vscode|.venv|__pycache__|.pytest_cache|*.egg-info|tmp
 
 # --- Phony targets ---
+.PHONY: setup test
 .PHONY: patch commit-hash
 .PHONY: showtree gentree filesdump filesdump-detailed
 .PHONY: help
+
+# --- Development ---
+setup: ## Create .venv and install the package (editable) and the dev tools
+	$(PYTHON) -m venv $(VENV_DIR)
+	$(VENV_PYTHON) -m pip install --quiet --upgrade pip
+	$(VENV_PYTHON) -m pip install --quiet -r requirements.txt -e .
+	@echo "Setup complete"
+
+test: ## Run the tests
+	$(VENV_PYTHON) -m pytest
 
 # --- Collaboration ---
 patch: ## Apply all *.patch files in the repo root, then move them to tmp/applied-patches/
@@ -50,5 +63,7 @@ help: ## Show this help message
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 	@echo ""
 	@echo "Common workflows:"
+	@echo "  make setup             - Once, and after changes to requirements.txt or pyproject.toml"
+	@echo "  make test              - Before every commit"
 	@echo "  make commit-hash       - Start of a session: commit hash to the clipboard"
 	@echo "  make patch             - Apply the patches from a session"

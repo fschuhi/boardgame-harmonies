@@ -1,18 +1,18 @@
-# Katalog der Tierkarten: alles, was auf einer Karte aufgedruckt ist
-# und sich im Spiel nie ändert.
+# Catalog of the animal cards (Tierkarten): everything that is printed on a card
+# and never changes during the game.
 #
-# Die Tiernamen sind unsere eigenen; auf den Karten steht keiner.
+# The animal names are our own; the cards have none.
 #
-# points:  Punkte nach 1, 2, 3 ... gelegten Tierwürfeln
-#          (auf der Karte von unten nach oben gelesen)
-# habitat: Lebensraum. Je Feld:
-#   at    = Lage in den Koordinaten des Spielplans. Gemeint ist nur die
-#           Form: das Muster darf verschoben und gedreht werden.
-#   stack = Spielsteine von unten nach oben. Eine innere Liste heißt
-#           "eine davon": unter einem Gebäude darf Grau, Braun oder Rot liegen.
-#   cube  = true: hierhin kommt der Tierwürfel
+# points:  points after placing 1, 2, 3 ... animal cubes (Tierwürfel),
+#          i.e. read from bottom to top on the card
+# habitat: the habitat (Lebensraum). For each cell (Feld):
+#   at    = position, in the coordinates of the personal board (persönlicher
+#           Spielplan). Only the shape counts: it may be moved and rotated.
+#   stack = tokens (Spielsteine) from bottom to top. An inner list means
+#           "one of these": a building (Gebäude) stands on grey, brown or red.
+#   cube  = true: the animal cube goes here
 
-# ---------- Foto 1 ----------
+# ---------- Photo 1 ----------
 
 [cards.crow]
 name_de = "Krähe"
@@ -65,7 +65,7 @@ habitat = [
   { at = "B2", stack = ["yellow"], cube = true },
 ]
 
-# ---------- Foto 2 ----------
+# ---------- Photo 2 ----------
 
 [cards.arctic_fox]
 name_de = "Polarfuchs"
@@ -120,7 +120,7 @@ habitat = [
   { at = "C3", stack = ["blue"] },
 ]
 
-# ---------- Foto 3 ----------
+# ---------- Photo 3 ----------
 
 [cards.macaque]
 name_de = "Makak"
@@ -174,7 +174,7 @@ habitat = [
   { at = "B2", stack = [["grey", "brown", "red"], "red"], cube = true },
 ]
 
-# ---------- Foto 4 ----------
+# ---------- Photo 4 ----------
 
 [cards.parrot]
 name_de = "Ara"
@@ -231,7 +231,7 @@ habitat = [
   { at = "C3", stack = ["blue"] },
 ]
 
-# ---------- Foto 5 ----------
+# ---------- Photo 5 ----------
 
 [cards.otter]
 name_de = "Otter"
@@ -284,7 +284,7 @@ habitat = [
   { at = "B2", stack = ["blue"], cube = true },
 ]
 
-# ---------- Foto 6 ----------
+# ---------- Photo 6 ----------
 
 [cards.crocodile]
 name_de = "Krokodil"
