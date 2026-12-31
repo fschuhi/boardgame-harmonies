@@ -8,9 +8,9 @@
 
 ## 📍 Current Session Pointer
 
-**Where we are:** The project structure stands. The catalog of all 32 animal cards (Tierkarten) is complete, and a game state (Spielstand) can be checked and drawn (`make render`, `make cards`). The rule checks have tests, all green.
+**Where we are:** The project structure stands. The catalog of all 32 animal cards (Tierkarten) and the 10 Nature's Spirit cards (Naturgeister) is complete, and a game state (Spielstand) can be checked and drawn (`make render`, `make cards`). The rule checks have tests, all green.
 
-**What's next:** Two small steps from `TODO.md` first: decide where the drawings live, and draw the two players side by side. Then discuss how a move (Zug) is written down (Roadmap, phase 2).
+**What's next:** One small step from `TODO.md` first: draw the two players side by side. Then discuss how a move (Zug) is written down (Roadmap, phase 2).
 
 ---
 
@@ -27,7 +27,7 @@ Two ideas carry the project:
 
 ## Roadmap
 
-**Phase 1 -- See the table (nearly done).** Card catalog, game state, rule checks, drawings. Open: the two small steps in the _Current Session Pointer_.
+**Phase 1 -- See the table (nearly done).** Card catalog, game state, rule checks, drawings. Open: the small step in the _Current Session Pointer_.
 
 **Phase 2 -- Moves.** Write down a move and let the program work out the new game state. To discuss first:
 
@@ -44,6 +44,7 @@ Two ideas carry the project:
 **Later, in no particular order**
 
 - Work out all possible moves and their points, as a basis for advice. Most points now is not always the best move, so this supports the conversation and does not replace it.
+- The Nature's Spirit cards in a game state, and their points. The learning games are played without them, to concentrate on the basic moves.
 - Side B of the personal boards, with its islands (Inseln).
 - A local LLM reads the photos.
 - Other board games in repos of their own (`boardgame-...`). We generalize only when there is a second game.

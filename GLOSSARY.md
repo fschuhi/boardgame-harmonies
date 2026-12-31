@@ -23,7 +23,10 @@ Spalte „Quelle":
 | Tierwürfel | Animal cube | `cubes`, `cubes_left` | belegt |
 | Lebensraum (Muster unten auf der Tierkarte) | habitat | `habitat` | belegt |
 | Wertungsübersicht | scoring aid | nicht gespeichert | belegt |
-| Naturgeist-Karte (Variante, nicht auf dem Bild) | Nature's Spirit card | noch offen | Vorschlag |
+| Naturgeist (Karte, Variante für später) | Nature's Spirit card | `spirit_cards` | Vorschlag |
+| Naturgeist-Würfel (durchsichtig, einer je Naturgeist) | Nature's Spirit cube | `cube` im Lebensraum | Vorschlag |
+| Wertung eines Naturgeists | scoring | `scoring` | Vorschlag |
+| Gruppe (verbundene Landschaften derselben Art) | group | `group`, `min_size`, `max_size` | Vorschlag |
 
 ## Bereiche eines Spielers
 

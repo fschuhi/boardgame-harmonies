@@ -44,11 +44,9 @@ tests/test_check.py
 #docs/Harmonies-Landschaftswertung-A4.pdf
 
 ### --- Data ---
+#data/cards.svg
 data/cards.toml
 
 ### --- Games ---
-games/start.toml
-
-### --- Images (`make card`, ``make render` ---
 #games/start.svg
-#images/cards.svg
+games/start.toml

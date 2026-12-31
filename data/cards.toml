@@ -1,5 +1,6 @@
-# Catalog of the animal cards (Tierkarten): everything that is printed on a card
-# and never changes during the game.
+# Catalog of the animal cards (Tierkarten) and the Nature's Spirit cards
+# (Naturgeister): everything that is printed on a card and never changes during
+# the game. The Nature's Spirit cards are at the end.
 #
 # The animal names are our own; the cards have none.
 #
@@ -302,4 +303,133 @@ habitat = [
   { at = "A1", stack = ["yellow"] },
   { at = "B2", stack = ["yellow"] },
   { at = "C3", stack = [["grey", "brown", "red"], "red"], cube = true },
+]
+
+# ---------- Nature's Spirit cards (Naturgeister), photo 7 ----------
+#
+# They are never in the card display (Auslage). Each has only one cube, and its
+# points depend on the landscapes (Landschaften) at the end of the game. They
+# are added to the normal points of the landscapes.
+#
+# scoring: every entry that applies counts. Two kinds:
+#   stack = points for every stack that looks like this
+#   group = points for every group of connected landscapes of this kind:
+#           "field" (Feld), "water" (Wasser) or "building" (Gebäude).
+#           Without max_size, the size of the group has no upper limit.
+
+[spirit_cards.butterfly]
+name_de = "Schmetterling"
+habitat = [
+  { at = "A3", stack = ["yellow"] },
+  { at = "B2", stack = ["blue"] },
+  { at = "B4", stack = ["blue"] },
+  { at = "C3", stack = ["yellow"], cube = true },
+]
+scoring = [
+  { group = "field", min_size = 1, points = 5 },
+]
+
+[spirit_cards.cat]
+name_de = "Katze"
+habitat = [
+  { at = "A1", stack = [["grey", "brown", "red"], "red"] },
+  { at = "B2", stack = ["green"] },
+  { at = "C3", stack = [["grey", "brown", "red"], "red"], cube = true },
+]
+scoring = [
+  { group = "building", min_size = 1, points = 4 },
+]
+
+[spirit_cards.owl]
+name_de = "Eule"
+habitat = [
+  { at = "A1", stack = ["green"] },
+  { at = "A3", stack = ["green"] },
+  { at = "B2", stack = ["brown", "brown", "green"], cube = true },
+]
+scoring = [
+  { stack = ["green"], points = 3 },
+  { stack = ["brown", "green"], points = 3 },
+  { stack = ["brown", "brown", "green"], points = 1 },
+]
+
+[spirit_cards.lion]
+name_de = "Löwe"
+habitat = [
+  { at = "A1", stack = ["brown", "green"] },
+  { at = "B2", stack = ["yellow"], cube = true },
+  { at = "C3", stack = ["yellow"] },
+]
+scoring = [
+  { group = "field", min_size = 1, max_size = 2, points = 2 },
+  { group = "field", min_size = 3, points = 10 },
+]
+
+[spirit_cards.ram]
+name_de = "Widder"
+habitat = [
+  { at = "A1", stack = ["grey", "grey"] },
+  { at = "B2", stack = ["grey", "grey", "grey"], cube = true },
+]
+scoring = [
+  { stack = ["grey", "grey"], points = 4 },
+  { stack = ["grey", "grey", "grey"], points = 4 },
+]
+
+[spirit_cards.deer]
+name_de = "Hirsch"
+habitat = [
+  { at = "A1", stack = ["brown", "brown", "green"] },
+  { at = "B2", stack = ["brown", "green"], cube = true },
+  { at = "C3", stack = ["green"] },
+]
+scoring = [
+  { stack = ["brown", "green"], points = 4 },
+  { stack = ["brown", "brown", "green"], points = 4 },
+]
+
+[spirit_cards.marmot]
+name_de = "Murmeltier"
+habitat = [
+  { at = "A3", stack = ["grey"] },
+  { at = "B2", stack = ["grey", "grey"], cube = true },
+  { at = "C3", stack = ["grey"] },
+]
+scoring = [
+  { stack = ["grey"], points = 3 },
+  { stack = ["grey", "grey"], points = 3 },
+  { stack = ["grey", "grey", "grey"], points = 1 },
+]
+
+[spirit_cards.stork]
+name_de = "Storch"
+habitat = [
+  { at = "A1", stack = ["yellow"] },
+  { at = "B2", stack = [["grey", "brown", "red"], "red"] },
+  { at = "C3", stack = [["grey", "brown", "red"], "red"], cube = true },
+]
+scoring = [
+  { group = "building", min_size = 2, points = 6 },
+]
+
+[spirit_cards.turtle]
+name_de = "Schildkröte"
+habitat = [
+  { at = "A1", stack = ["grey", "grey"] },
+  { at = "B2", stack = ["blue"], cube = true },
+  { at = "C3", stack = ["blue"] },
+]
+scoring = [
+  { stack = ["blue"], points = 2 },
+]
+
+[spirit_cards.dragonfly]
+name_de = "Libelle"
+habitat = [
+  { at = "A1", stack = ["brown", "green"] },
+  { at = "B2", stack = ["blue"], cube = true },
+  { at = "C3", stack = ["brown", "green"] },
+]
+scoring = [
+  { group = "water", min_size = 2, points = 7 },
 ]

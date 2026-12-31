@@ -29,7 +29,7 @@ test: ## Run the tests
 # The game state that `make render` draws; the SVG is written next to it
 STATE ?= games/start.toml
 
-cards: ## Draw all animal cards to images/cards.svg
+cards: ## Draw the card catalog to data/cards.svg
 	$(VENV_PYTHON) -m boardgame_harmonies cards
 
 render: ## Draw a game state: make render STATE=games/start.toml
@@ -77,6 +77,6 @@ help: ## Show this help message
 	@echo "  make setup             - Once, and after changes to requirements.txt or pyproject.toml"
 	@echo "  make test              - Before every commit"
 	@echo "  make render            - Draw games/start.toml, or another state with STATE=..."
-	@echo "  make cards             - Draw all animal cards"
+	@echo "  make cards             - Draw the card catalog"
 	@echo "  make commit-hash       - Start of a session: commit hash to the clipboard"
 	@echo "  make patch             - Apply the patches from a session"

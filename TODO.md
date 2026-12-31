@@ -14,16 +14,17 @@
 
 ## Drawings
 
-- **Where do the drawings live?** _To decide._ Today `start.svg` is next to `games/start.toml`, but `cards.svg` is in `images/`, away from `data/cards.toml`. Suggestion: every SVG is next to its TOML file, so `cards.svg` moves to `data/` and `images/` disappears. Affects the default of `cards` in `__main__.py`, the `Makefile` and the `README.md`.
 - **Players side by side.** Today `render_state` in `draw.py` draws the two players below each other, which makes the drawing long. Each board is 376 wide, so two of them need only a little more than the current width of 796. The active and completed cards go below the board of their player, two per row.
 
 ## Rules
 
-- **Compare with the rulebook** (`docs/`). The rule checks come from rule summaries on the web, not from the rulebook itself. Check the legal stacks in `check.py` and the number of tokens per color. In `GLOSSARY.md`, confirm or correct the terms marked "Vorschlag".
+- **Compare with the rulebook** (`docs/`). The rule checks come from rule summaries on the web, not from the rulebook itself. Check the legal stacks in `check.py` and the number of tokens per color. In `GLOSSARY.md`, confirm or correct the terms marked "Vorschlag". Also check how the Nature's Spirit cards score: the ram and the lion match the examples in the English rulebook, the other eight are read in the same way.
 - **Points for landscapes, side A** (phase 3). Collect the scoring rules from the rulebook, with one small example per landscape. The examples become the first tests.
 
 ## Done in the last session
 
 - ~~**Card catalog:** all 32 animal cards from photos.~~ Compared with the real cards. Contract in `README.md`, section 5.
+- ~~**Nature's Spirit cards:** all 10 in the catalog.~~ The drawing is in `data/cards.svg`. They are not part of a game state yet, see "Later" in `GOALS.md`.
+- ~~**Where do the drawings live?**~~ Every SVG is next to its TOML file; `images/` is gone.
 - ~~**Check and draw a game state.**~~ `make render` and `make cards`.
 - ~~**Project structure:** package, tests, `Makefile`, docs.~~ The package is called `boardgame_harmonies`, with an underscore, because Python cannot import a name with a hyphen.

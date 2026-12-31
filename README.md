@@ -14,7 +14,7 @@ This project is not affiliated with Libellud. All drawings are our own; photos o
 
 ## 2 Where it is now
 
-- The catalog of all 32 animal cards is complete and compared with the real cards.
+- The catalog of all 32 animal cards and the 10 Nature's Spirit cards (Naturgeister) is complete.
 - A game state for 2 players on side A of the personal boards can be checked and drawn.
 - Moves and points are not implemented yet: a game state is still written by hand, or by an LLM from a photo.
 
@@ -33,7 +33,7 @@ flowchart LR
 
 | Name | Meaning |
 |---|---|
-| card catalog | Everything that is printed on the 32 animal cards. It never changes. |
+| card catalog | Everything that is printed on the 32 animal cards and the 10 Nature's Spirit cards. It never changes. |
 | game state (Spielstand) | The table at one moment: central board (gemeinsamer Spielplan), card display (Auslage), and board, animal cubes (Tierwürfel) and cards of each player |
 | cell (Feld) | One hexagon of a personal board (persönlicher Spielplan), e.g. `C5` |
 | stack (Stapel) | The tokens (Spielsteine) on a cell, from bottom to top |
@@ -48,9 +48,8 @@ All terms of the game, in German and English, are in `GLOSSARY.md`.
 
 | Folder | What is in it |
 |---|---|
-| `data/` | The card catalog |
+| `data/` | The card catalog, with its drawing next to it |
 | `games/` | Game states, each with its drawing next to it |
-| `images/` | The drawing of the card catalog |
 | `docs/` | The rulebook as PDF. Not in the repo |
 
 ## 4 How to use it
@@ -60,7 +59,7 @@ In the project folder:
 ```bash
 make render                          # draws games/start.toml to games/start.svg
 make render STATE=games/other.toml   # draws another game state, the SVG is written next to it
-make cards                           # draws all animal cards to images/cards.svg
+make cards                           # draws the card catalog to data/cards.svg
 ```
 
 If a game state breaks the rules, all errors are listed and nothing is written:
@@ -78,7 +77,8 @@ These are the boundaries the code relies on.
 - **Coordinates:** a cell is a column `A` to `E` and a height. The same number means the same height in every column. Columns A, C and E have the odd heights 1 to 9, B and D the even heights 2 to 8. Neighbors are in the same column +/-2 and in the next column +/-1, so `C5` touches `C3`, `C7`, `B4`, `B6`, `D4` and `D6`.
 - **Stacks** are lists of colors from bottom to top: `["brown", "green"]` is a tree (Baum). Only in a habitat (Lebensraum), an inner list means "one of these".
 - **Habitats** use the same coordinates, but only their shape counts: they may be moved and rotated.
-- **`data/cards.toml`:** one table per card, `[cards.<key>]`, with `name_de`, `points` and `habitat`. The animal names are our own, because the cards have none.
+- **`data/cards.toml`:** one table per card, `[cards.<key>]`, with `name_de`, `points` and `habitat`. The animal names are our own, because the cards have none. The Nature's Spirit cards are in `[spirit_cards.<key>]`, with `scoring` instead of `points`: each entry gives points either for every `stack` that looks like this, or for every `group` of connected landscapes from `min_size` to `max_size` (without `max_size`: no upper limit).
+- **Drawings:** every SVG is written next to its TOML file.
 - **Game state:** `side`, `active_player`, `[central_board]`, `[card_display]`, and one table per player, `[players.left]` and `[players.right]`, with `cells`, `cubes`, `active_cards` and `completed_cards`. See `games/start.toml`.
 - **Checks come first:** nothing is drawn from data with errors.
 - **Paths:** `data/cards.toml` is looked up in the folder the program is started from, i.e. the project folder.
@@ -100,5 +100,5 @@ make test
 ### Known limitations
 
 - Only side A of the personal boards, and only the layout for 2 players.
-- The Nature's Spirit cards, a variant in the rulebook, are not supported.
+- The Nature's Spirit cards are only in the catalog. A game state cannot contain them yet.
 - The checks find what the rules forbid, but not what was misread: a blue token written down as grey is only noticed by comparing the drawing with the table.

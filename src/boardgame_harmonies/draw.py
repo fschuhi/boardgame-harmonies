@@ -1,4 +1,4 @@
-"""Draws game states and animal cards (Tierkarten) as SVG.
+"""Draws game states and the card catalog as SVG.
 
 Every draw_* function returns a piece of SVG as text; the render_* functions return a complete file.
 The texts in the drawings are German.
@@ -25,11 +25,22 @@ COLORS: dict[str, tuple[str, str]] = {
     "yellow": ("#f6c544", "#cf9a1f"),
     "red": ("#d9414e", "#a62a36"),
 }
+# Top, left and right side of a cube: animal cubes are orange, Nature's Spirit cubes are clear
+ANIMAL_CUBE = ("#ffb066", "#f08228", "#cf6414")
+SPIRIT_CUBE = ("#ffffff", "#e9e4ec", "#cfc6d4")
+
+# The stack that stands for each landscape whose groups are scored
+GROUP_STACKS: dict[str, list[Token]] = {
+    "field": ["yellow"],
+    "water": ["blue"],
+    "building": [["grey", "brown", "red"], "red"],
+}
 PLAYER_NAMES: dict[str, str] = {"left": "Linker Spieler", "right": "Rechter Spieler"}
 
 # Size of a drawn card, and the gap between two cards
 CARD_W, CARD_H = 140, 176
 CARD_GAP = 12
+SPIRIT_CARD_H = 210
 
 
 def text(
@@ -63,22 +74,30 @@ def draw_token(x: float, y: float, token: Token, scale: float) -> str:
     )
 
 
-def draw_cube(x: float, y: float, scale: float) -> str:
-    """An animal cube (Tierwürfel); (x, y) is the center of the surface it stands on."""
+def draw_cube(x: float, y: float, scale: float, cube_colors: tuple[str, str, str]) -> str:
+    """A cube; (x, y) is the center of the surface it stands on."""
     edge = 9 * scale
+    top, left, right = cube_colors
 
     def face(corners: list[tuple[float, float]], fill: str) -> str:
         points = "".join(f"{x + dx*edge:.1f},{y + dy*edge:.1f} " for dx, dy in corners)
         return f'<path d="M{points}Z" fill="{fill}" stroke="#8a3d08" stroke-width=".6"/>'
 
     return (
-        face([(0, -1.5), (1, -1), (0, -0.5), (-1, -1)], "#ffb066")
-        + face([(-1, -1), (0, -0.5), (0, 0.5), (-1, 0)], "#f08228")
-        + face([(1, -1), (0, -0.5), (0, 0.5), (1, 0)], "#cf6414")
+        face([(0, -1.5), (1, -1), (0, -0.5), (-1, -1)], top)
+        + face([(-1, -1), (0, -0.5), (0, 0.5), (-1, 0)], left)
+        + face([(1, -1), (0, -0.5), (0, 0.5), (1, 0)], right)
     )
 
 
-def draw_cells(x: float, y: float, radius: float, cells: list[DrawnCell], labels: bool) -> str:
+def draw_cells(
+    x: float,
+    y: float,
+    radius: float,
+    cells: list[DrawnCell],
+    labels: bool,
+    cube_colors: tuple[str, str, str] = ANIMAL_CUBE,
+) -> str:
     """Hexagons with their stacks; (x, y) is the center of cell A1."""
     half = radius * sqrt(3) / 2
     scale = radius / 40
@@ -96,7 +115,7 @@ def draw_cells(x: float, y: float, radius: float, cells: list[DrawnCell], labels
         for level, token in enumerate(stack):
             out.append(draw_token(cx, base - level * 12 * scale, token, scale))
         if cube:
-            out.append(draw_cube(cx, base - len(stack) * 12 * scale, scale))
+            out.append(draw_cube(cx, base - len(stack) * 12 * scale, scale, cube_colors))
     if labels:
         for cell, stack, _ in cells:
             cx, cy = position[cell]
@@ -107,33 +126,67 @@ def draw_cells(x: float, y: float, radius: float, cells: list[DrawnCell], labels
     return "".join(out)
 
 
-def draw_card(x: float, y: float, card: dict[str, Any], placed: int = 0) -> str:
-    """An animal card; the first `placed` point values are filled in as reached."""
-    habitat = card["habitat"]
-    cube_color = COLORS[next(c["stack"][-1] for c in habitat if c.get("cube"))][0]
-    out = [
-        f'<rect x="{x}" y="{y}" width="{CARD_W}" height="{CARD_H}" rx="8" fill="#fffdf8" stroke="#b7a384"/>',
-        f'<rect x="{x+8}" y="{y+29}" width="{CARD_W-16}" height="4" rx="2" fill="{cube_color}"/>',
-        text(x + CARD_W / 2, y + 21, card["name_de"], 14, "bold", "middle"),
-    ]
+def draw_card_frame(x: float, y: float, height: float, card: dict[str, Any]) -> str:
+    """The empty card with its name, and a line in the color of the token the cube goes on."""
+    color = COLORS[next(entry["stack"][-1] for entry in card["habitat"] if entry.get("cube"))][0]
+    return (
+        f'<rect x="{x}" y="{y}" width="{CARD_W}" height="{height}" rx="8" fill="#fffdf8" stroke="#b7a384"/>'
+        f'<rect x="{x+8}" y="{y+29}" width="{CARD_W-16}" height="4" rx="2" fill="{color}"/>'
+        + text(x + CARD_W / 2, y + 21, card["name_de"], 14, "bold", "middle")
+    )
 
+
+def draw_points(cx: float, cy: float, points: int, reached: bool = False) -> str:
+    """A number of points in a circle, filled in if the points are reached."""
+    fill = "#f08228" if reached else "#fff"
+    return f'<circle cx="{cx:.1f}" cy="{cy}" r="11" stroke="#d2691e" fill="{fill}"/>' + text(
+        cx, cy + 4.5, points, 12, "bold", "middle"
+    )
+
+
+def draw_habitat(cx: float, cy: float, habitat: list[dict[str, Any]], cube_colors: tuple[str, str, str]) -> str:
+    """A habitat (Lebensraum) with its center at (cx, cy)."""
+    radius = 24
+    columns = ["ABCDE".index(entry["at"][0]) for entry in habitat]
+    rows = [int(entry["at"][1:]) for entry in habitat]
+    middle_x = (min(columns) + max(columns)) / 2 * 1.5 * radius
+    middle_y = ((min(rows) + max(rows)) / 2 - 1) * radius * sqrt(3) / 2
+    cells = [(entry["at"], entry["stack"], entry.get("cube", False)) for entry in habitat]
+    return draw_cells(cx - middle_x, cy - middle_y, radius, cells, False, cube_colors)
+
+
+def draw_card(x: float, y: float, card: dict[str, Any], placed: int = 0) -> str:
+    """An animal card (Tierkarte); the first `placed` point values are filled in as reached."""
+    out = [draw_card_frame(x, y, CARD_H, card)]
     points = card["points"]
     for i, value in enumerate(points):
         cx = x + CARD_W / 2 + (i - (len(points) - 1) / 2) * 25
-        done = i < placed
-        out.append(
-            f'<circle cx="{cx:.1f}" cy="{y+50}" r="11" stroke="#d2691e" ' f'fill="{"#f08228" if done else "#fff"}"/>'
-        )
-        out.append(text(cx, y + 54.5, value, 12, "bold", "middle"))
-
-    radius = 24
-    columns = ["ABCDE".index(c["at"][0]) for c in habitat]
-    rows = [int(c["at"][1:]) for c in habitat]
-    middle_x = (min(columns) + max(columns)) / 2 * 1.5 * radius
-    middle_y = ((min(rows) + max(rows)) / 2 - 1) * radius * sqrt(3) / 2
-    cells = [(c["at"], c["stack"], c.get("cube", False)) for c in habitat]
-    out.append(draw_cells(x + CARD_W / 2 - middle_x, y + 122 - middle_y, radius, cells, False))
+        out.append(draw_points(cx, y + 50, value, i < placed))
+    out.append(draw_habitat(x + CARD_W / 2, y + 122, card["habitat"], ANIMAL_CUBE))
     return "".join(out)
+
+
+def draw_spirit_card(x: float, y: float, spirit_card: dict[str, Any]) -> str:
+    """A Nature's Spirit card (Naturgeist): for each kind of scoring what counts, and below it the points."""
+    out = [draw_card_frame(x, y, SPIRIT_CARD_H, spirit_card)]
+    scoring = spirit_card["scoring"]
+    for i, entry in enumerate(scoring):
+        cx = x + CARD_W / 2 + (i - (len(scoring) - 1) / 2) * (62 if "group" in entry else 40)
+        stack = GROUP_STACKS[entry["group"]] if "group" in entry else entry["stack"]
+        for level, token in enumerate(stack):
+            out.append(draw_token(cx, y + 65 - level * 6, token, 0.5))
+        if "group" in entry:
+            out.append(text(cx, y + 84, group_size(entry), 10, anchor="middle"))
+        out.append(draw_points(cx, y + 100, entry["points"]))
+    out.append(draw_habitat(x + CARD_W / 2, y + 158, spirit_card["habitat"], SPIRIT_CUBE))
+    return "".join(out)
+
+
+def group_size(entry: dict[str, Any]) -> str:
+    """The size of a scored group in words, e.g. "Gruppe 1-2" or "Gruppe ab 3"."""
+    if "max_size" in entry:
+        return f"Gruppe {entry['min_size']}-{entry['max_size']}"
+    return f"Gruppe ab {entry['min_size']}"
 
 
 def draw_card_row(x: float, y: float, entries: list[tuple[str, int]], cards: dict[str, Any]) -> tuple[str, int]:
@@ -213,11 +266,21 @@ def render_state(state: dict[str, Any], cards: dict[str, Any]) -> str:
     return document(left * 2 + 5 * CARD_W + 4 * CARD_GAP, y - 10, "".join(out))
 
 
-def render_cards(cards: dict[str, Any]) -> str:
-    """All animal cards in the order of the catalog, six per row."""
+def render_cards(cards: dict[str, Any], spirit_cards: dict[str, Any]) -> str:
+    """The card catalog: the animal cards, six per row, and below them the Nature's Spirit cards, four per row.
+
+    Both are in the order of the catalog, which follows the photos.
+    """
     out = [
         draw_card(20 + i % 6 * (CARD_W + CARD_GAP), 20 + i // 6 * (CARD_H + CARD_GAP), card)
         for i, card in enumerate(cards.values())
     ]
-    rows = (len(cards) + 5) // 6
-    return document(40 + 6 * CARD_W + 5 * CARD_GAP, 28 + rows * (CARD_H + CARD_GAP), "".join(out))
+    y = 20 + (len(cards) + 5) // 6 * (CARD_H + CARD_GAP) + 26
+    out.append(text(20, y, "Naturgeister", 18, "bold"))
+    y += 14
+    for i, spirit_card in enumerate(spirit_cards.values()):
+        out.append(
+            draw_spirit_card(20 + i % 4 * (CARD_W + CARD_GAP), y + i // 4 * (SPIRIT_CARD_H + CARD_GAP), spirit_card)
+        )
+    y += (len(spirit_cards) + 3) // 4 * (SPIRIT_CARD_H + CARD_GAP)
+    return document(40 + 6 * CARD_W + 5 * CARD_GAP, y + 8, "".join(out))

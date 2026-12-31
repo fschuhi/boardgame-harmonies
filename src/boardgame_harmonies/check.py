@@ -1,4 +1,4 @@
-"""Checks the animal cards (Tierkarten) and game states against the rules of Harmonies.
+"""Checks the card catalog and game states against the rules of Harmonies.
 
 The checks return a list of error messages. An empty list means that everything is fine.
 The messages are in German, because they are read while playing.
@@ -34,6 +34,10 @@ LEGAL_STACKS: set[tuple[str, ...]] = {
 }
 
 
+# Landscapes (Landschaften) whose connected groups a Nature's Spirit card (Naturgeist) can score.
+GROUP_LANDSCAPES: set[str] = {"field", "water", "building"}
+
+
 def expand(stack: list[str | list[str]]) -> list[tuple[str, ...]]:
     """Return every stack that a habitat stack stands for.
 
@@ -47,20 +51,49 @@ def expand(stack: list[str | list[str]]) -> list[tuple[str, ...]]:
 
 
 def check_cards(cards: dict[str, Any]) -> list[str]:
-    """Return the errors in the card catalog."""
+    """Return the errors in the animal cards (Tierkarten)."""
     errors: list[str] = []
     for key, card in cards.items():
-        points, habitat = card["points"], card["habitat"]
+        points = card["points"]
         if points != sorted(set(points)):
             errors.append(f"Karte {key}: Punkte steigen nicht an")
-        if sum(entry.get("cube", False) for entry in habitat) != 1:
-            errors.append(f"Karte {key}: braucht genau ein Feld mit Tierwürfel")
-        for entry in habitat:
-            if entry["at"] not in CELLS:
-                errors.append(f"Karte {key}: Feld {entry['at']} gibt es nicht")
-            for stack in expand(entry["stack"]):
-                if stack not in LEGAL_STACKS:
-                    errors.append(f"Karte {key}: Stapel {stack} ist nicht erlaubt")
+        errors += check_habitat(f"Karte {key}", card["habitat"])
+    return errors
+
+
+def check_spirit_cards(spirit_cards: dict[str, Any]) -> list[str]:
+    """Return the errors in the Nature's Spirit cards (Naturgeister)."""
+    errors: list[str] = []
+    for key, spirit_card in spirit_cards.items():
+        label = f"Naturgeist {key}"
+        errors += check_habitat(label, spirit_card["habitat"])
+        if not spirit_card["scoring"]:
+            errors.append(f"{label}: hat keine Wertung")
+        for entry in spirit_card["scoring"]:
+            if ("stack" in entry) == ("group" in entry):
+                errors.append(f"{label}: jede Wertung braucht entweder stack oder group")
+            elif "stack" in entry:
+                if tuple(entry["stack"]) not in LEGAL_STACKS:
+                    errors.append(f"{label}: Stapel {entry['stack']} ist nicht erlaubt")
+            else:
+                if entry["group"] not in GROUP_LANDSCAPES:
+                    errors.append(f"{label}: Gruppen von {entry['group']} gibt es nicht")
+                if not 1 <= entry["min_size"] <= entry.get("max_size", entry["min_size"]):
+                    errors.append(f"{label}: Größe der Gruppe ist nicht möglich")
+    return errors
+
+
+def check_habitat(label: str, habitat: list[dict[str, Any]]) -> list[str]:
+    """Return the errors in a habitat (Lebensraum). The messages start with `label`, the name of the card."""
+    errors: list[str] = []
+    if sum(entry.get("cube", False) for entry in habitat) != 1:
+        errors.append(f"{label}: braucht genau ein Feld mit Würfel")
+    for entry in habitat:
+        if entry["at"] not in CELLS:
+            errors.append(f"{label}: Feld {entry['at']} gibt es nicht")
+        for stack in expand(entry["stack"]):
+            if stack not in LEGAL_STACKS:
+                errors.append(f"{label}: Stapel {stack} ist nicht erlaubt")
     return errors
 
 

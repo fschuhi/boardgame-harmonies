@@ -9,6 +9,7 @@
 
 ---
 
-- **2026-12-31:** Project structure: package `boardgame_harmonies` with `check.py`, `draw.py` and `__main__.py`, first tests for the rule checks, `make setup`, `make test`, `make cards` and `make render`, and the project docs.
-- **2026-12-30:** Card catalog with all 32 animal cards (Tierkarten), read from six photos and compared with the real cards. First drawings: all cards, and the setup for 2 players.
-- **2026-12-30:** The ideas the project is built on: game state + move = new game state, coordinates with continuous heights (A1, B2, A3, ...), and stacks written from bottom to top.
+- **2026-12-31:** All 10 Nature's Spirit cards (Naturgeister) in the card catalog.
+- **2026-12-31:** Project structure: package `boardgame_harmonies` with first tests for the rule checks
+- **2026-12-30:** Card catalog with all 32 animal cards (Tierkarten). First drawings: all cards, and the setup for 2 players.
+- **2026-12-30:** The ideas the project is built on: game state + move = new game state, coordinates with continuous heights (A1, B2, A3, ...).
