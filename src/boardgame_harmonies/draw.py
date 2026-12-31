@@ -42,6 +42,10 @@ CARD_W, CARD_H = 140, 176
 CARD_GAP = 12
 SPIRIT_CARD_H = 210
 
+# Size of a drawn personal board (persönlicher Spielplan), and the gap between two players
+BOARD_W, BOARD_H = 376, 400
+PLAYER_GAP = 28
+
 
 def text(
     x: float,
@@ -189,18 +193,46 @@ def group_size(entry: dict[str, Any]) -> str:
     return f"Gruppe ab {entry['min_size']}"
 
 
-def draw_card_row(x: float, y: float, entries: list[tuple[str, int]], cards: dict[str, Any]) -> tuple[str, int]:
-    """Cards side by side, five per row. Returns the drawing and its height.
+def draw_card_rows(
+    x: float, y: float, per_row: int, entries: list[tuple[str, int]], cards: dict[str, Any]
+) -> tuple[str, int]:
+    """Cards side by side, `per_row` in each row. Returns the drawing and its height.
 
     entries: for each card its key in the catalog and the number of cubes placed
     """
     if not entries:
         return text(x, y + 14, "noch keine", 13, fill="#8b7d68"), 26
     parts = [
-        draw_card(x + i % 5 * (CARD_W + CARD_GAP), y + i // 5 * (CARD_H + CARD_GAP), cards[key], placed)
+        draw_card(x + i % per_row * (CARD_W + CARD_GAP), y + i // per_row * (CARD_H + CARD_GAP), cards[key], placed)
         for i, (key, placed) in enumerate(entries)
     ]
-    return "".join(parts), ((len(entries) - 1) // 5 + 1) * (CARD_H + CARD_GAP)
+    return "".join(parts), ((len(entries) - 1) // per_row + 1) * (CARD_H + CARD_GAP)
+
+
+def draw_player(
+    x: float, y: float, name: str, player: dict[str, Any], is_active: bool, cards: dict[str, Any]
+) -> tuple[str, float]:
+    """The area of one player: the board, and below it the cards. Returns the drawing and its height."""
+    top = y
+    title = PLAYER_NAMES.get(name, name) + (" (am Zug)" if is_active else "")
+    cells = [(cell, player["cells"].get(cell, []), cell in player["cubes"]) for cell in CELLS]
+    out = [
+        text(x, y, title, 18, "bold"),
+        f'<rect x="{x}" y="{y+14}" width="{BOARD_W}" height="{BOARD_H}" rx="18" fill="#d9c39c"/>',
+        draw_cells(x + 68, y + 80, 40, cells, True),
+    ]
+    y += 14 + BOARD_H + 28
+
+    active = [
+        (entry["card"], len(cards[entry["card"]]["points"]) - entry["cubes_left"]) for entry in player["active_cards"]
+    ]
+    completed = [(key, len(cards[key]["points"])) for key in player["completed_cards"]]
+    for heading, entries in [("Tierkarten in Arbeit", active), ("Abgeschlossene Tierkarten", completed)]:
+        out.append(text(x, y, heading, 14, "bold"))
+        drawing, height = draw_card_rows(x, y + 14, 2, entries, cards)
+        out.append(drawing)
+        y += 14 + height + 16
+    return "".join(out), y - top
 
 
 def document(width: float, height: float, body: str) -> str:
@@ -219,7 +251,7 @@ def document(width: float, height: float, body: str) -> str:
 
 
 def render_state(state: dict[str, Any], cards: dict[str, Any]) -> str:
-    """The whole game state (Spielstand), all parts below each other."""
+    """The whole game state (Spielstand): the common parts on top, below them the players side by side."""
     left, y = 24, 38
     out: list[str] = []
 
@@ -239,31 +271,19 @@ def render_state(state: dict[str, Any], cards: dict[str, Any]) -> str:
     y += 104 + 38
 
     heading("Auslage")
-    drawing, height = draw_card_row(left, y, [(k, 0) for k in state["card_display"]["cards"]], cards)
+    drawing, height = draw_card_rows(left, y, 5, [(k, 0) for k in state["card_display"]["cards"]], cards)
     out.append(drawing)
     y += height + 28
 
-    for name, player in state["players"].items():
-        turn = " (am Zug)" if name == state["active_player"] else ""
-        heading(PLAYER_NAMES.get(name, name) + turn)
-        cells = [(c, player["cells"].get(c, []), c in player["cubes"]) for c in CELLS]
-        out.append(f'<rect x="{left}" y="{y}" width="376" height="400" rx="18" fill="#d9c39c"/>')
-        out.append(draw_cells(left + 68, y + 66, 40, cells, True))
-        y += 400 + 28
-
-        heading("Tierkarten in Arbeit", 14)
-        active = [(e["card"], len(cards[e["card"]]["points"]) - e["cubes_left"]) for e in player["active_cards"]]
-        drawing, height = draw_card_row(left, y, active, cards)
+    height = 0.0
+    for i, (name, player) in enumerate(state["players"].items()):
+        x = left + i * (BOARD_W + PLAYER_GAP)
+        drawing, player_height = draw_player(x, y, name, player, name == state["active_player"], cards)
         out.append(drawing)
-        y += height + 16
+        height = max(height, player_height)
+    y += height + 20
 
-        heading("Abgeschlossene Tierkarten", 14)
-        completed = [(k, len(cards[k]["points"])) for k in player["completed_cards"]]
-        drawing, height = draw_card_row(left, y, completed, cards)
-        out.append(drawing)
-        y += height + 34
-
-    return document(left * 2 + 5 * CARD_W + 4 * CARD_GAP, y - 10, "".join(out))
+    return document(left * 2 + 2 * BOARD_W + PLAYER_GAP, y, "".join(out))
 
 
 def render_cards(cards: dict[str, Any], spirit_cards: dict[str, Any]) -> str:

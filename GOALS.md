@@ -10,7 +10,7 @@
 
 **Where we are:** The project structure stands. The catalog of all 32 animal cards (Tierkarten) and the 10 Nature's Spirit cards (Naturgeister) is complete, and a game state (Spielstand) can be checked and drawn (`make render`, `make cards`). The rule checks have tests, all green.
 
-**What's next:** One small step from `TODO.md` first: draw the two players side by side. Then discuss how a move (Zug) is written down (Roadmap, phase 2).
+**What's next:** Discuss how a move (Zug) is written down (Roadmap, phase 2).
 
 ---
 
@@ -27,7 +27,7 @@ Two ideas carry the project:
 
 ## Roadmap
 
-**Phase 1 -- See the table (nearly done).** Card catalog, game state, rule checks, drawings. Open: the small step in the _Current Session Pointer_.
+**Phase 1 -- See the table (done).** Card catalog, game state, rule checks, drawings.
 
 **Phase 2 -- Moves.** Write down a move and let the program work out the new game state. To discuss first:
 
