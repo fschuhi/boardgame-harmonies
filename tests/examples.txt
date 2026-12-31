@@ -1,0 +1,116 @@
+# Beispiele für die Sprache und die Regeln. test_examples.py spielt jedes davon nach.
+#
+#   == Titel         ein neues Beispiel; es beginnt nach dem Aufbau
+#   Zeile            wird angenommen
+#   Zeile -> Text    wird abgelehnt, und die Begründung enthält den Text
+#   = A1: grün       danach liegt das auf dem Plan des linken Spielers (von unten nach oben, oder "leer")
+#   = Hand: blau     das ist auf der Hand (oder "leer")
+#   = Set 3: ...     das liegt in diesem Dreierset (oder "leer")
+#   = am Zug: links  dieser Spieler ist am Zug
+
+== Aufbau
+neu grün grau gelb
+neu braun rot blau
+neu grün grün blau
+neu gelb rot blau
+neu rot rot braun
+neu Wildschwein, Ente, Lama, Adler, Kaninchen
+
+== 1 Ein ganzer Zug in Kurzform
+nimm 3: grün A1, grün B2, blau C3
+ende
+neu braun grau gelb
+= A1: grün
+= B2: grün
+= C3: blau
+= Set 3: braun grau gelb
+= am Zug: rechts
+
+== 2 Derselbe Zug, gemischt und Schritt für Schritt
+pull 3
+lege GRÜN a1
+place green B2
+lege blue C3
+= A1: grün
+= B2: grün
+= C3: blau
+= Hand: leer
+= Set 3: leer
+= am Zug: links
+
+== 3 Zwei Steine auf dasselbe Feld
+nimm 5: braun A1, rot A1, rot B2
+= A1: braun rot
+= B2: rot
+
+== 4 Einen einzelnen Schritt zurück
+nimm 3
+lege grün A1
+zurück
+= A1: leer
+= Hand: grün grün blau
+
+== 5 Zurück nimmt die ganze Zeile zurück
+nimm 3: grün A1, grün B2, blau C3
+zurück
+= A1: leer
+= Hand: leer
+= Set 3: grün grün blau
+
+== 6 Erst nehmen, dann legen
+lege grün A1 -> Nimm zuerst ein Dreierset
+
+== 7 Nur ein Dreierset pro Zug
+nimm 3
+nimm 1 -> schon ein Dreierset
+
+== 8 Der Stein ist nicht auf der Hand
+nimm 3
+lege gelb A1 -> Kein Stein in Gelb
+
+== 9 Das Feld gibt es nicht
+nimm 3
+lege grün B3 -> Feld B3 gibt es nicht
+
+== 10 Eine falsche Zeile gilt gar nicht, auch nicht das Nehmen
+nimm 3: grün A1, grün A1 -> Grün auf Grün geht nicht
+= A1: leer
+= Hand: leer
+= Set 3: grün grün blau
+
+== 11 Auf einen Baum darf nichts mehr
+nimm 1: grün A1, grau A1 -> Auf einen Baum darf nichts mehr
+
+== 12 Gelb darf nur auf ein leeres Feld
+nimm 4: rot A1, gelb A1 -> Gelb darf nur auf ein leeres Feld
+
+== 13 Der Zug ist noch nicht fertig
+nimm 3: grün A1
+ende -> Noch 2 Steine auf der Hand
+
+== 14 Erst auffüllen, dann der nächste Zug
+nimm 3: grün A1, grün B2, blau C3
+ende
+nimm 1 -> Erst auffüllen: Set 3
+
+== 15 Ein Dreierset hat drei Steine
+nimm 3: grün A1, grün B2, blau C3
+ende
+neu braun grau -> Es müssen 3 Steine sein
+
+== 16 Ein Tippfehler
+nimm 3
+lege grüm A1 -> meinst du "grün"?
+
+== 17 Mitten im Zug wird nicht aufgefüllt
+nimm 3
+neu braun grau gelb -> erst am Ende des Zuges
+
+== 18 Zurück geht auch über das Ende des Zuges
+nimm 3: grün A1, grün B2, blau C3
+ende
+neu braun grau gelb
+zurück
+zurück
+= Set 3: leer
+= am Zug: links

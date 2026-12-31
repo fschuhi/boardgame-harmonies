@@ -1,0 +1,8 @@
+# Probepartie: der Aufbau aus games/start.toml
+neu grün grau gelb
+neu braun rot blau
+neu grün grün blau
+neu gelb rot blau
+neu rot rot braun
+neu Wildschwein, Ente, Lama, Adler, Kaninchen
+nimm 3: grün A1, grün B2, blau C3

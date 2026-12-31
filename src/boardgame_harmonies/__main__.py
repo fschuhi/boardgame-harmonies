@@ -1,6 +1,7 @@
 """Command line of boardgame_harmonies. Run it in the project folder:
 
     python -m boardgame_harmonies render games/start.toml     writes games/start.svg
+    python -m boardgame_harmonies play games/x.txt "nimm 3"  adds a line to a game, writes games/x.svg
     python -m boardgame_harmonies cards                       writes data/cards.svg
 
 The card catalog is looked up in data/cards.toml, relative to the folder the command is
@@ -15,6 +16,8 @@ from typing import Any
 
 from boardgame_harmonies.check import check_cards, check_spirit_cards, check_state
 from boardgame_harmonies.draw import render_cards, render_state
+from boardgame_harmonies.game import RuleError, describe, play_line, replay
+from boardgame_harmonies.language import LanguageError
 
 CARDS_FILE = Path("data/cards.toml")
 
@@ -35,9 +38,35 @@ def parse_arguments() -> argparse.Namespace:
     render = commands.add_parser("render", help="einen Spielstand zeichnen")
     render.add_argument("state", type=Path, help="Spielstand, z.B. games/start.toml")
     render.add_argument("-o", "--output", type=Path, help="SVG-Datei (sonst neben dem Spielstand)")
+    play = commands.add_parser("play", help="eine Partie weiterspielen und zeichnen")
+    play.add_argument("game", type=Path, help="Partie, z.B. games/probepartie.txt")
+    play.add_argument("lines", nargs="*", help='neue Zeilen, z.B. "nimm 3: grün A1"')
     sheet = commands.add_parser("cards", help="alle Tierkarten und Naturgeister zeichnen")
     sheet.add_argument("-o", "--output", type=Path, default=Path("data/cards.svg"), help="SVG-Datei")
     return parser.parse_args()
+
+
+def play_game(path: Path, new_lines: list[str], cards: dict[str, Any]) -> None:
+    """Add lines to a game file and draw the state. Stops at the first line that is rejected."""
+    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    rejected = ""
+    try:
+        replay(lines, cards)
+    except RuleError as error:
+        sys.exit(f"Die Partie {path} hat einen Fehler. {error}")
+    for line in new_lines:
+        try:
+            lines = play_line(lines, line, cards)
+        except (LanguageError, RuleError) as error:
+            rejected = f"Abgelehnt: {line}\n  {error}"
+            break
+        print(f"OK: {line}")
+    state = replay(lines, cards)
+    path.write_text("".join(f"{line}\n" for line in lines), encoding="utf-8")
+    path.with_suffix(".svg").write_text(render_state(state, cards), encoding="utf-8")
+    print(describe(state))
+    if rejected:
+        sys.exit(rejected)
 
 
 def main() -> None:
@@ -52,6 +81,9 @@ def main() -> None:
     if errors:
         sys.exit("Fehler gefunden:\n" + "\n".join(f"  - {error}" for error in errors))
 
+    if args.command == "play":
+        play_game(args.game, args.lines, cards)
+        return
     if args.command == "render":
         output, svg = args.output or args.state.with_suffix(".svg"), render_state(state, cards)
     else:

@@ -8,9 +8,9 @@
 
 ## 📍 Current Session Pointer
 
-**Where we are:** The project structure stands. The catalog of all 32 animal cards (Tierkarten) and the 10 Nature's Spirit cards (Naturgeister) is complete, and a game state (Spielstand) can be checked and drawn (`make render`, `make cards`). The rule checks have tests, all green.
+**Where we are:** The project structure stands. The catalog of all 32 animal cards (Tierkarten) and the 10 Nature's Spirit cards (Naturgeister) is complete, and a game state (Spielstand) can be checked and drawn (`make render`, `make cards`). A game (Partie) can be played with tokens (Spielsteine), step by step in our own language (`make play`). All tests are green.
 
-**What's next:** Discuss how a move (Zug) is written down (Roadmap, phase 2).
+**What's next:** Discuss how a learning conversation (Lehrgespräch) runs: analysis, alternatives, decision, playing the steps. Then the second part of phase 2: animal cards and animal cubes.
 
 ---
 
@@ -29,11 +29,10 @@ Two ideas carry the project:
 
 **Phase 1 -- See the table (done).** Card catalog, game state, rule checks, drawings.
 
-**Phase 2 -- Moves.** Write down a move and let the program work out the new game state. To discuss first:
+**Phase 2 -- Moves.** Write down steps, and let the program work out the new game state.
 
-- How is a move written down, so that it is quick to type at the table? It holds the chosen token set, the cells for its three tokens, and optionally the animal card taken and the animal cubes (Tierwürfel) placed.
-- Drawing new tokens from the pouch (Beutel) and a new card for the display (Auslage) is chance. How does it get into the game?
-- How is a whole game stored: one file with the start and all moves, or one game state per move?
+- Done: set up the table, take a token set, place tokens, fill up, take back.
+- Next: take an animal card (`select`, `wähle`) and place an animal cube (`cube`, `würfel`). The program has to find a habitat (Lebensraum) in every rotation. Mirroring is not needed: for all cards it gives the same shapes as rotating.
 
 **Phase 3 -- Points.** Count the points of a player: landscapes (Landschaften) and animal cards.
 

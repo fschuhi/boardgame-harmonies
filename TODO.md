@@ -12,6 +12,10 @@
 
 ---
 
+## Moves
+
+- **`select` and `cube`.** As with the tokens: first examples in `tests/examples.txt`, then the code in `language.py` and `game.py`. A token can count for several cubes, see "Kombinationen" in the rulebook. A cube needs its habitat only at the moment it is placed.
+
 ## Rules
 
 - **Compare with the rulebook** (`docs/`). The rule checks come from rule summaries on the web, not from the rulebook itself. Check the legal stacks in `check.py` and the number of tokens per color. In `GLOSSARY.md`, confirm or correct the terms marked "Vorschlag". Also check how the Nature's Spirit cards score: the ram and the lion match the examples in the English rulebook, the other eight are read in the same way.
@@ -22,6 +26,7 @@
 - ~~**Card catalog:** all 32 animal cards from photos.~~ Compared with the real cards. Contract in `README.md`, section 5.
 - ~~**Nature's Spirit cards:** all 10 in the catalog.~~ The drawing is in `data/cards.svg`. They are not part of a game state yet, see "Later" in `GOALS.md`.
 - ~~**Where do the drawings live?**~~ Every SVG is next to its TOML file; `images/` is gone.
+- ~~**Play a game with tokens.**~~ `make play`. The language and the rules are described by `tests/examples.txt`.
 - ~~**Players side by side.**~~ The cards are below the board of their player, two per row.
 - ~~**Check and draw a game state.**~~ `make render` and `make cards`.
 - ~~**Project structure:** package, tests, `Makefile`, docs.~~ The package is called `boardgame_harmonies`, with an underscore, because Python cannot import a name with a hyphen.

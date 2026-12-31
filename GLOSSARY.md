@@ -47,3 +47,16 @@ Spalte „Quelle":
 | Rot | `red` | Gebäude | building | auf 1 grauen, braunen oder roten |
 
 Achtung: „Feld" ist im Deutschen doppelt belegt, als Sechseck (*cell*) und als gelbe Landschaft (*field*).
+
+## Schritte einer Partie
+
+| Deutsch | English | Bedeutung |
+|---|---|---|
+| Partie | game | alle Schritte von Anfang an, `games/*.txt` |
+| `neu` | `new` | Dreierset oder Auslage auffüllen |
+| `nimm` | `pull` | ein Dreierset nehmen |
+| `lege` | `place` | einen Spielstein legen |
+| `ende` | `end` | den Zug beenden |
+| `zurück` | `undo` | die letzte Zeile zurücknehmen |
+| auf der Hand | hand | genommene, aber noch nicht gelegte Spielsteine |
+| Aufbau, Zug, Auffüllen | setup, turn, refill | die Phasen (`phase`) |

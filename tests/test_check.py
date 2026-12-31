@@ -12,16 +12,6 @@ ROOT = Path(__file__).parent.parent
 
 
 @pytest.fixture
-def cards() -> dict[str, Any]:
-    return tomllib.loads((ROOT / "data/cards.toml").read_text(encoding="utf-8"))["cards"]
-
-
-@pytest.fixture
-def spirit_cards() -> dict[str, Any]:
-    return tomllib.loads((ROOT / "data/cards.toml").read_text(encoding="utf-8"))["spirit_cards"]
-
-
-@pytest.fixture
 def state() -> dict[str, Any]:
     return tomllib.loads((ROOT / "games/start.toml").read_text(encoding="utf-8"))
 

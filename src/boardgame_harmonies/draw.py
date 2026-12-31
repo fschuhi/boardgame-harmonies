@@ -210,9 +210,12 @@ def draw_card_rows(
 
 
 def draw_player(
-    x: float, y: float, name: str, player: dict[str, Any], is_active: bool, cards: dict[str, Any]
+    x: float, y: float, name: str, player: dict[str, Any], is_active: bool, hand: list[str], cards: dict[str, Any]
 ) -> tuple[str, float]:
-    """The area of one player: the board, and below it the cards. Returns the drawing and its height."""
+    """The area of one player: the board, and below it the cards. Returns the drawing and its height.
+
+    hand: tokens that are taken, but not placed yet. They are drawn above the board.
+    """
     top = y
     title = PLAYER_NAMES.get(name, name) + (" (am Zug)" if is_active else "")
     cells = [(cell, player["cells"].get(cell, []), cell in player["cubes"]) for cell in CELLS]
@@ -221,6 +224,8 @@ def draw_player(
         f'<rect x="{x}" y="{y+14}" width="{BOARD_W}" height="{BOARD_H}" rx="18" fill="#d9c39c"/>',
         draw_cells(x + 68, y + 80, 40, cells, True),
     ]
+    for i, token in enumerate(reversed(hand)):
+        out.append(draw_token(x + BOARD_W - 18 - i * 34, y + 1, token, 0.6))
     y += 14 + BOARD_H + 28
 
     active = [
@@ -278,7 +283,9 @@ def render_state(state: dict[str, Any], cards: dict[str, Any]) -> str:
     height = 0.0
     for i, (name, player) in enumerate(state["players"].items()):
         x = left + i * (BOARD_W + PLAYER_GAP)
-        drawing, player_height = draw_player(x, y, name, player, name == state["active_player"], cards)
+        is_active = name == state["active_player"]
+        hand = state.get("turn", {}).get("hand", []) if is_active else []
+        drawing, player_height = draw_player(x, y, name, player, is_active, hand, cards)
         out.append(drawing)
         height = max(height, player_height)
     y += height + 20

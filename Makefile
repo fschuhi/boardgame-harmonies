@@ -10,7 +10,7 @@ TREE_IGNORE = node_modules|dist|build|.git|.idea|.vscode|.venv|__pycache__|.pyte
 
 # --- Phony targets ---
 .PHONY: setup test
-.PHONY: cards render
+.PHONY: cards render play
 .PHONY: patch commit-hash
 .PHONY: showtree gentree filesdump filesdump-detailed
 .PHONY: help
@@ -34,6 +34,12 @@ cards: ## Draw the card catalog to data/cards.svg
 
 render: ## Draw a game state: make render STATE=games/start.toml
 	$(VENV_PYTHON) -m boardgame_harmonies render $(STATE)
+
+# --- Play ---
+GAME ?= games/probepartie.txt
+
+play: ## Play a line: make play STEP="nimm 3: grün A1" (without STEP: only draw)
+	@$(VENV_PYTHON) -m boardgame_harmonies play $(GAME) $(if $(STEP),"$(STEP)")
 
 # --- Collaboration ---
 patch: ## Apply all *.patch files in the repo root, then move them to tmp/applied-patches/
@@ -76,6 +82,7 @@ help: ## Show this help message
 	@echo "Common workflows:"
 	@echo "  make setup             - Once, and after changes to requirements.txt or pyproject.toml"
 	@echo "  make test              - Before every commit"
+	@echo "  make play STEP=...     - Play the next line of games/probepartie.txt, or of another game with GAME=..."
 	@echo "  make render            - Draw games/start.toml, or another state with STATE=..."
 	@echo "  make cards             - Draw the card catalog"
 	@echo "  make commit-hash       - Start of a session: commit hash to the clipboard"
