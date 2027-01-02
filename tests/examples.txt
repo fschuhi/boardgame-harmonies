@@ -6,6 +6,8 @@
 #   = A1: grün       danach liegt das auf dem Plan des linken Spielers (von unten nach oben, oder "leer")
 #   = Hand: blau     das ist auf der Hand (oder "leer")
 #   = Set 3: ...     das liegt in diesem Dreierset (oder "leer")
+#   = Würfel: B2     auf diesen Feldern des linken Spielers liegen Tierwürfel (oder "leer")
+#   = In Arbeit: Ente  das sind seine Tierkarten in Arbeit (oder "leer")
 #   = am Zug: links  dieser Spieler ist am Zug
 
 == Aufbau
@@ -114,3 +116,77 @@ zurück
 zurück
 = Set 3: leer
 = am Zug: links
+
+== 19 Eine Tierkarte nehmen und gleich einen Tierwürfel setzen
+wähle Ente
+nimm 2: braun A1, rot A1, blau B2
+würfel Ente B2
+= In Arbeit: Ente
+= Würfel: B2
+
+== 20 Die Reihenfolge ist frei
+nimm 2: braun A1, rot A1
+select duck
+lege blau B2
+cube duck b2
+= In Arbeit: Ente
+= Würfel: B2
+
+== 21 Der Lebensraum darf anders ausgerichtet sein als auf der Karte
+wähle Ente
+nimm 2: blau C5, braun B6, rot B6
+würfel Ente C5
+= Würfel: C5
+
+== 22 Der Lebensraum muss schon da sein
+wähle Ente
+nimm 2: blau B2, braun A1
+würfel Ente B2 -> Der Lebensraum passt nicht
+lege rot A1
+würfel Ente B2
+= Würfel: B2
+
+== 23 Der Tierwürfel gehört auf das richtige Feld
+wähle Ente
+nimm 2: braun A1, rot A1, blau B2
+würfel Ente A1 -> Der Lebensraum passt nicht
+
+== 24 Nur mit einer eigenen Tierkarte
+nimm 2: braun A1, rot A1, blau B2
+würfel Ente B2 -> keine von deinen Tierkarten
+
+== 25 Nur eine Tierkarte pro Zug
+wähle Ente
+wähle Lama -> schon eine Tierkarte
+= In Arbeit: Ente
+
+== 26 Nur Tierkarten aus der Auslage
+wähle Koala -> Koala liegt nicht in der Auslage
+
+== 27 Nur ein Tierwürfel pro Feld
+wähle Ente
+nimm 2: braun A1, rot A1, blau B2
+würfel Ente B2
+würfel Ente B2 -> Auf B2 liegt schon ein Tierwürfel
+
+== 28 Nach dem Zug fehlen Steine und eine Tierkarte
+wähle Ente
+nimm 2: braun A1, rot A1, blau B2
+ende
+neu grau grau gelb
+nimm 1 -> Erst auffüllen: 1 Tierkarte
+neu Koala
+= am Zug: rechts
+
+== 29 Ein Gebäude zählt für zwei Tierwürfel (in der Anleitung: Kombinationen)
+wähle Ente
+nimm 2: braun A1, rot A1, blau B2
+würfel Ente B2
+ende
+neu grau grau gelb, Koala
+nimm 3: grün A1, grün A3, blau A5
+ende
+neu braun grau gelb
+nimm 4: gelb E1, rot E3, blau A3
+würfel Ente A3
+= Würfel: B2 A3

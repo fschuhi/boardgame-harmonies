@@ -14,6 +14,9 @@ LLM_INSTRUCTIONS.md
 manifest.lst
 tmp/project_tree.txt
 
+# deliverable of the most recent architecture review
+ARCHITECTURE.md
+
 # standard project scaffolding
 README.md
 GOALS.md
@@ -36,6 +39,7 @@ src/boardgame_harmonies/__main__.py
 src/boardgame_harmonies/check.py
 src/boardgame_harmonies/draw.py
 src/boardgame_harmonies/game.py
+src/boardgame_harmonies/habitat.py
 src/boardgame_harmonies/language.py
 
 ### --- tests ---
@@ -44,6 +48,7 @@ tests/examples.txt
 tests/test_check.py
 tests/test_examples.py
 tests/test_game.py
+tests/test_habitat.py
 
 ### --- Game docs, not in GitHub ---
 #docs/harmonies-3558380116653-regel.pdf
@@ -55,6 +60,6 @@ data/cards.toml
 
 ### --- Games ---
 games/probepartie.txt
-games/probepartie.svg
+#games/probepartie.svg
 #games/start.svg
 games/start.toml

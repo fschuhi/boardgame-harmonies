@@ -34,6 +34,21 @@ class Place:
 
 
 @dataclass(frozen=True)
+class Select:
+    """Take an animal card (Tierkarte) from the card display (Auslage)."""
+
+    card: str
+
+
+@dataclass(frozen=True)
+class PlaceCube:
+    """Place an animal cube (Tierwürfel) from a card on a cell."""
+
+    card: str
+    cell: str
+
+
+@dataclass(frozen=True)
 class End:
     """End the turn."""
 
@@ -47,18 +62,22 @@ class NewTokens:
 
 @dataclass(frozen=True)
 class NewCard:
-    """Add an animal card (Tierkarte) to the card display (Auslage)."""
+    """Add an animal card to the card display."""
 
     card: str
 
 
-Step = Pull | Place | End | NewTokens | NewCard
+Step = Pull | Place | Select | PlaceCube | End | NewTokens | NewCard
 
 COMMANDS: dict[str, str] = {
     "pull": "pull",
     "nimm": "pull",
     "place": "place",
     "lege": "place",
+    "select": "select",
+    "wähle": "select",
+    "cube": "cube",
+    "würfel": "cube",
     "end": "end",
     "ende": "end",
     "new": "new",
@@ -119,6 +138,14 @@ def parse_line(line: str, cards: dict[str, Any]) -> list[Step]:
         if not rest:
             raise LanguageError("Welcher Stein kommt wohin? Zum Beispiel: lege grün A1")
         return parse_places(rest)
+    if command == "select":
+        if len(rest) != 1:
+            raise LanguageError("Welche Tierkarte? Zum Beispiel: wähle Ente")
+        return [Select(look_up(rest[0], card_words(cards)))]
+    if command == "cube":
+        if len(rest) != 2:
+            raise LanguageError("Welches Tier kommt wohin? Zum Beispiel: würfel Ente C3")
+        return [PlaceCube(look_up(rest[0], card_words(cards)), parse_cell(rest[1]))]
     if command == "new":
         return parse_new(rest, cards)
     if rest:
@@ -142,22 +169,30 @@ def parse_places(words: list[str]) -> list[Step]:
         color = look_up(words[i], COLOR_WORDS)
         if i + 1 == len(words):
             raise LanguageError(f'Auf welches Feld kommt "{words[i]}"?')
-        cell = words[i + 1].upper()
-        if cell not in CELLS:
-            raise LanguageError(f"Feld {cell} gibt es nicht")
-        steps.append(Place(color, cell))
+        steps.append(Place(color, parse_cell(words[i + 1])))
     return steps
+
+
+def parse_cell(word: str) -> str:
+    cell = word.upper()
+    if cell not in CELLS:
+        raise LanguageError(f"Feld {cell} gibt es nicht")
+    return cell
+
+
+def card_words(cards: dict[str, Any]) -> dict[str, str]:
+    """The English and German names of the animal cards."""
+    return {key: key for key in cards} | {card["name_de"]: key for key, card in cards.items()}
 
 
 def parse_new(words: list[str], cards: dict[str, Any]) -> list[Step]:
     """Three colors for the central board, animal cards for the card display, or both."""
     if not words:
         raise LanguageError("Was ist neu? Zum Beispiel: neu braun grau gelb")
-    card_words = {key: key for key in cards} | {card["name_de"]: key for key, card in cards.items()}
     colors: list[str] = []
     new_cards: list[Step] = []
     for word in words:
-        meaning = look_up(word, COLOR_WORDS | card_words)
+        meaning = look_up(word, COLOR_WORDS | card_words(cards))
         if meaning in cards:
             new_cards.append(NewCard(meaning))
         else:

@@ -56,6 +56,9 @@ Achtung: „Feld" ist im Deutschen doppelt belegt, als Sechseck (*cell*) und als
 | `neu` | `new` | Dreierset oder Auslage auffüllen |
 | `nimm` | `pull` | ein Dreierset nehmen |
 | `lege` | `place` | einen Spielstein legen |
+| `wähle` | `select` | eine Tierkarte aus der Auslage nehmen |
+| `würfel` | `cube` | einen Tierwürfel setzen |
+| Ausrichtung | orientation | ein Lebensraum, gedreht um Vielfache von 60 Grad |
 | `ende` | `end` | den Zug beenden |
 | `zurück` | `undo` | die letzte Zeile zurücknehmen |
 | auf der Hand | hand | genommene, aber noch nicht gelegte Spielsteine |

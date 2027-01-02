@@ -9,6 +9,7 @@
 
 ---
 
+- **2026-12-31:** Animal cubes (Tierwürfel): the program finds every habitat, in every orientation.
 - **2026-12-31:** Our own language to play a game, in German and English: `nimm 3: grün A1, green B2`.
 - **2026-12-31:** All 10 Nature's Spirit cards (Naturgeister) in the card catalog.
 - **2026-12-31:** Project structure: package `boardgame_harmonies` with first tests for the rule checks

@@ -6,17 +6,31 @@ game state (Spielstand) is always worked out from them, from the empty table on.
 A line is accepted as a whole or not at all: apply_line works on a copy of the state.
 
 Besides the entries described in README.md, a state in a game has the table "turn":
-    phase   "setup" (Aufbau), "turn" (Zug) or "refill" (Auffüllen)
-    pulled  whether the active player has already taken a token set in this turn
-    hand    the tokens that are taken, but not placed yet
+    phase     "setup" (Aufbau), "turn" (Zug) or "refill" (Auffüllen)
+    pulled    whether the active player has already taken a token set in this turn
+    selected  whether the active player has already taken an animal card in this turn
+    hand      the tokens that are taken, but not placed yet
 """
 
 from collections import Counter
 from copy import deepcopy
 from typing import Any
 
-from boardgame_harmonies.check import LEGAL_STACKS, TOKEN_COUNT
-from boardgame_harmonies.language import End, LanguageError, NewCard, NewTokens, Place, Pull, Step, is_undo, parse_line
+from boardgame_harmonies.check import LEGAL_STACKS, MAX_ACTIVE_CARDS, TOKEN_COUNT
+from boardgame_harmonies.habitat import habitat_fits
+from boardgame_harmonies.language import (
+    End,
+    LanguageError,
+    NewCard,
+    NewTokens,
+    Place,
+    PlaceCube,
+    Pull,
+    Select,
+    Step,
+    is_undo,
+    parse_line,
+)
 
 DISPLAY_SIZE = 5
 COLOR_NAMES: dict[str, str] = {
@@ -46,8 +60,13 @@ def empty_state() -> dict[str, Any]:
         "players": {
             name: {"cells": {}, "cubes": [], "active_cards": [], "completed_cards": []} for name in ("left", "right")
         },
-        "turn": {"phase": "setup", "pulled": False, "hand": []},
+        "turn": new_turn("setup"),
     }
+
+
+def new_turn(phase: str) -> dict[str, Any]:
+    """The table "turn" when a phase begins."""
+    return {"phase": phase, "pulled": False, "selected": False, "hand": []}
 
 
 def is_step_line(line: str) -> bool:
@@ -96,6 +115,10 @@ def apply_step(state: dict[str, Any], step: Step, cards: dict[str, Any]) -> None
             pull(state, number)
         case Place(color, cell):
             place(state, color, cell)
+        case Select(card):
+            select(state, card, cards)
+        case PlaceCube(card, cell):
+            place_cube(state, card, cell, cards)
         case End():
             end(state)
         case NewTokens(colors):
@@ -130,6 +153,38 @@ def place(state: dict[str, Any], color: str, cell: str) -> None:
     player["cells"][cell] = [*stack, color]
 
 
+def select(state: dict[str, Any], card: str, cards: dict[str, Any]) -> None:
+    require_turn(state)
+    player = state["players"][state["active_player"]]
+    if state["turn"]["selected"]:
+        raise RuleError("Du hast in diesem Zug schon eine Tierkarte genommen")
+    if card not in state["card_display"]["cards"]:
+        raise RuleError(f"{cards[card]['name_de']} liegt nicht in der Auslage")
+    if len(player["active_cards"]) == MAX_ACTIVE_CARDS:
+        raise RuleError(f"Du hast schon {MAX_ACTIVE_CARDS} Tierkarten in Arbeit")
+    state["turn"]["selected"] = True
+    state["card_display"]["cards"].remove(card)
+    player["active_cards"].append({"card": card, "cubes_left": len(cards[card]["points"])})
+
+
+def place_cube(state: dict[str, Any], card: str, cell: str, cards: dict[str, Any]) -> None:
+    require_turn(state)
+    player = state["players"][state["active_player"]]
+    name = cards[card]["name_de"]
+    entry = next((entry for entry in player["active_cards"] if entry["card"] == card), None)
+    if entry is None:
+        raise RuleError(f"{name} ist keine von deinen Tierkarten in Arbeit")
+    if cell in player["cubes"]:
+        raise RuleError(f"Auf {cell} liegt schon ein Tierwürfel")
+    if not habitat_fits(cards[card]["habitat"], player["cells"], cell):
+        raise RuleError(f"Der Lebensraum passt nicht: {name} mit dem Tierwürfel auf {cell}")
+    player["cubes"].append(cell)
+    entry["cubes_left"] -= 1
+    if entry["cubes_left"] == 0:
+        player["active_cards"].remove(entry)
+        player["completed_cards"].append(card)
+
+
 def end(state: dict[str, Any]) -> None:
     require_turn(state)
     if not state["turn"]["pulled"]:
@@ -137,7 +192,7 @@ def end(state: dict[str, Any]) -> None:
     left_over = len(state["turn"]["hand"])
     if left_over:
         raise RuleError(f"Noch {left_over} {'Stein' if left_over == 1 else 'Steine'} auf der Hand")
-    state["turn"]["phase"] = "refill"
+    state["turn"] = new_turn("refill")
 
 
 def new_tokens(state: dict[str, Any], colors: tuple[str, ...]) -> None:
@@ -170,7 +225,7 @@ def finish_refill(state: dict[str, Any]) -> None:
         return
     if state["turn"]["phase"] == "refill":
         state["active_player"] = "right" if state["active_player"] == "left" else "left"
-    state["turn"] = {"phase": "turn", "pulled": False, "hand": []}
+    state["turn"] = new_turn("turn")
 
 
 # ---------- Questions about the state ----------

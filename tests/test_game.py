@@ -88,3 +88,26 @@ def test_undo_keeps_comments(cards: dict[str, Any]) -> None:
 def test_error_in_a_game_file_names_the_line(cards: dict[str, Any]) -> None:
     with pytest.raises(RuleError, match=r"Zeile 3 \(nimm 1\)"):
         replay(["# Titel", "neu Ente", "nimm 1"], cards)
+
+
+def test_last_cube_completes_the_card(lines: list[str], cards: dict[str, Any]) -> None:
+    state = replay(lines, cards)
+    player = state["players"]["left"]
+    player["cells"] = {"A1": ["yellow"], "B2": ["grey"] * 3, "A3": ["yellow"], "B4": ["grey"] * 3}
+    player["active_cards"] = [{"card": "eagle", "cubes_left": 2}]
+    state["card_display"]["cards"].remove("eagle")
+    state = apply_line(state, "würfel Adler B2", cards)
+    assert state["players"]["left"]["active_cards"] == [{"card": "eagle", "cubes_left": 1}]
+    state = apply_line(state, "würfel Adler B4", cards)
+    assert state["players"]["left"]["active_cards"] == []
+    assert state["players"]["left"]["completed_cards"] == ["eagle"]
+    assert check_state(state, cards) == []
+
+
+def test_at_most_four_active_cards(lines: list[str], cards: dict[str, Any]) -> None:
+    state = replay(lines, cards)
+    state["players"]["left"]["active_cards"] = [
+        {"card": key, "cubes_left": len(cards[key]["points"])} for key in ("wolf", "koala", "crow", "bat")
+    ]
+    with pytest.raises(RuleError, match="schon 4 Tierkarten in Arbeit"):
+        apply_line(state, "wähle Ente", cards)

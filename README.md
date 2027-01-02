@@ -8,7 +8,7 @@ A companion for the board game [Harmonies](https://www.libellud.com/) by Johan B
 
 The game on the table is written down as a text file, the game state (Spielstand). boardgame-harmonies checks it against the rules and draws it as SVG. This gives the players and an LLM the same picture of the game, so that they can talk about it: which token set (Dreierset) to take, where to place it, which animal card (Tierkarte) is still realistic.
 
-A game (Partie) is played by writing down each step in a small language, e.g. `nimm 3: grün A1, grün B2, blau C3`. Placing animal cubes (Tierwürfel) and counting points come next, see `GOALS.md`.
+A game (Partie) is played by writing down each step in a small language, e.g. `nimm 3: grün A1, grün B2, blau C3`. Counting points comes next, see `GOALS.md`.
 
 This project is not affiliated with Libellud. All drawings are our own; photos of the cards and the rulebook are not in the repo.
 
@@ -16,7 +16,8 @@ This project is not affiliated with Libellud. All drawings are our own; photos o
 
 - The catalog of all 32 animal cards and the 10 Nature's Spirit cards (Naturgeister) is complete.
 - A game state for 2 players on side A of the personal boards can be checked and drawn.
-- A game can be played with tokens (Spielsteine): set up the table, take a token set, place the tokens, fill up, take back. Animal cards and cubes cannot be used yet.
+- A game can be played step by step, with tokens (Spielsteine), animal cards and animal cubes (Tierwürfel). Every step is checked against the rules.
+- Points and the end of the game are not implemented yet.
 
 ## 3 Architecture
 
@@ -50,6 +51,7 @@ All terms of the game, in German and English, are in `GLOSSARY.md`.
 | `check.py` | Knows the rules: cells, legal stacks, number of tokens. Returns a list of error messages |
 | `language.py` | Translates a line, in German or English or both, into steps |
 | `game.py` | Applies steps to a game state, or says why a step is not allowed. Replays a game, takes back lines |
+| `habitat.py` | Finds a habitat on a board, in every orientation (Ausrichtung) |
 | `draw.py` | Turns a game state or the card catalog into SVG. It relies on checked data |
 
 | Folder | What is in it |
@@ -80,6 +82,8 @@ The steps, in German or English, mixed as you like:
 | `pull 3` | `nimm 3` | take token set 3 |
 | `place green A1` | `lege grün A1` | place a token from the hand |
 | `pull 3: green A1, green B2` | `nimm 3: grün A1, grün B2` | take and place in one line |
+| `select duck` | `wähle Ente` | take an animal card from the card display |
+| `cube duck B2` | `würfel Ente B2` | place an animal cube of this card on a cell |
 | `end` | `ende` | end the turn; then fill up with `new` |
 | `undo` | `zurück` | take back the last line |
 

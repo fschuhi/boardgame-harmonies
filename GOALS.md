@@ -8,9 +8,9 @@
 
 ## 📍 Current Session Pointer
 
-**Where we are:** The project structure stands. The catalog of all 32 animal cards (Tierkarten) and the 10 Nature's Spirit cards (Naturgeister) is complete, and a game state (Spielstand) can be checked and drawn (`make render`, `make cards`). A game (Partie) can be played with tokens (Spielsteine), step by step in our own language (`make play`). All tests are green.
+**Where we are:** The project structure stands. The catalog of all 32 animal cards (Tierkarten) and the 10 Nature's Spirit cards (Naturgeister) is complete, and a game state (Spielstand) can be checked and drawn (`make render`, `make cards`). A game (Partie) can be played step by step in our own language (`make play`), with tokens (Spielsteine), animal cards and animal cubes (Tierwürfel). All tests are green.
 
-**What's next:** Discuss how a learning conversation (Lehrgespräch) runs: analysis, alternatives, decision, playing the steps. Then the second part of phase 2: animal cards and animal cubes.
+**What's next:** First games of one player against himself, to get to know Harmonies, with you as the companion: look at the position, discuss alternatives, decide, play the steps. Then phase 3, points.
 
 ---
 
@@ -29,10 +29,7 @@ Two ideas carry the project:
 
 **Phase 1 -- See the table (done).** Card catalog, game state, rule checks, drawings.
 
-**Phase 2 -- Moves.** Write down steps, and let the program work out the new game state.
-
-- Done: set up the table, take a token set, place tokens, fill up, take back.
-- Next: take an animal card (`select`, `wähle`) and place an animal cube (`cube`, `würfel`). The program has to find a habitat (Lebensraum) in every rotation. Mirroring is not needed: for all cards it gives the same shapes as rotating.
+**Phase 2 -- Moves (done).** Write down steps, and let the program work out the new game state: set up the table, take and place tokens, take animal cards, place animal cubes, fill up, take back.
 
 **Phase 3 -- Points.** Count the points of a player: landscapes (Landschaften) and animal cards.
 
